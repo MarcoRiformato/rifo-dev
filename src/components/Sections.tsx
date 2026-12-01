@@ -36,8 +36,8 @@ export function Hero({
           </Link>
         </div>
         <p className="mt-8 border-l-2 border-teal-500 pl-4 text-base text-zinc-700 dark:text-zinc-300">
-          Per un installatore toscano: <strong>23 richieste vere in un mese</strong>, a circa{' '}
-          <strong>36 € l&apos;una</strong>.{' '}
+          Per un installatore toscano: <strong>23 richieste vere in un mese</strong>, a{' '}
+          <strong>32–37 € l&apos;una</strong>.{' '}
           <Link href="/casi-studio/ecoefficiency" className="text-teal-600 underline-offset-4 hover:underline dark:text-teal-400">
             Guarda come
           </Link>
@@ -195,8 +195,9 @@ export function Costo() {
             spendi per ogni persona che ti chiede un preventivo, e quante di quelle diventano lavori.
           </p>
           <p>
-            Per un installatore di fotovoltaico in Toscana oggi è circa 36 € a richiesta, su preventivi
-            da oltre 10.000 € in media. Per serramenti, bagni e ristrutturazioni dipende da zona e
+            Per un installatore di fotovoltaico in Toscana oggi è tra 32 e 37 € a richiesta, su
+            preventivi da oltre 10.000 € in media. Per un’impresa di ristrutturazioni vicino a Saronno,
+            115 richieste in sei mesi sono diventate tre lavori chiusi e sette preventivi aperti. Per serramenti, bagni e ristrutturazioni dipende da zona e
             concorrenza: te lo stimo prima di partire, così decidi con i numeri davanti.
           </p>
         </div>
