@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://rifo-dev.it'
+export const SITE_URL = 'https://www.rifo-dev.it' // apex redirects to www
 export const NAME = 'Marco Riformato'
 
 export const WHATSAPP_DISPLAY = '388 568 6658'

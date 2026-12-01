@@ -31,7 +31,7 @@ export const casi: Caso[] = [
       { valore: '10.600 €', etichetta: 'valore medio dei preventivi richiesti' },
     ],
     problema: [
-      'Il sito vecchio era una vetrina: bello da vedere, ma chi lo visitava non lasciava il numero. Il preventivatore online era su un indirizzo a parte, con prezzi scaduti.',
+      'Il preventivatore online stava su un indirizzo a parte, staccato dal sito, con prezzi ormai scaduti.',
       'La pubblicità su Google spendeva, ma nessuno sapeva dire quante richieste portasse davvero e quante fossero solo clic sul numero di telefono.',
     ],
     fatto: [
@@ -39,7 +39,7 @@ export const casi: Caso[] = [
       'Ogni richiesta viene salvata con la sua provenienza: Google a pagamento, ricerca normale, ChatGPT, passaparola. Così sappiamo quali soldi lavorano e quali no.',
       'Ho impostato le campagne Google sulle ricerche di chi vuole un impianto, nelle zone dove il cliente lavora davvero, togliendo le parole che portavano curiosi e cercatori di lavoro.',
       'Ogni settimana leggo i numeri e sposto il budget dove le richieste costano meno. Il cliente riceve un riepilogo in parole semplici.',
-      'Ho controllato come rispondono ChatGPT, Gemini e Perplexity quando qualcuno chiede un installatore in zona, e ho corretto i dati sbagliati che riportavano.',
+      'Ho misurato, con centinaia di domande, quanto spesso ChatGPT, Gemini e Perplexity nominano l’impresa quando qualcuno chiede un installatore in zona, e quali dati sbagliati riportano.',
     ],
     risultato: [
       'A novembre 2026 la campagna ha portato 23 richieste vere dalla zona servita con 841 € di pubblicità: circa 36 € a richiesta. Nelle quattro settimane migliori il costo è sceso tra 32 e 37 €.',
@@ -54,17 +54,16 @@ export const casi: Caso[] = [
     cliente: 'JD Events',
     settore: 'Eventi aziendali, Firenze',
     sito: 'https://www.jdeventsrl.com',
-    titolo: 'Il sito era stato bucato. Oggi porta richieste da aziende come EIFFEL',
+    titolo: 'Il sito era stato bucato. Oggi porta richieste da aziende',
     sintesi:
       'Un’agenzia eventi fiorentina dal 2006 che si è ritrovata il sito pieno di pagine di casinò online, indicizzate su Google con il suo nome. Ho rimesso in piedi tutto e trasformato il sito in uno strumento che porta contatti.',
     numeri: [
-      { valore: '53', etichetta: 'pagine spam tolte da Google' },
-      { valore: '500', etichetta: 'invitati nell’evento EIFFEL arrivato dal sito' },
-      { valore: '70', etichetta: 'pagine nuove indicizzate per le aziende' },
+      { valore: '53', etichetta: 'pagine spam che non compaiono più su Google' },
+      { valore: '~500', etichetta: 'invitati nella richiesta di un’azienda di Parma arrivata dal sito' },
+      { valore: '70', etichetta: 'pagine del sito nella mappa inviata a Google' },
     ],
     problema: [
       'Per il titolare la situazione era questa: chi cercava JD Events su Google trovava pagine di casinò e giochi di carte col nome dell’azienda. Una figuraccia con i clienti, e il rischio che Google penalizzasse tutto il dominio.',
-      'Il vecchio sito WordPress non era recuperabile in sicurezza, e ogni giorno offline erano richieste perse.',
     ],
     fatto: [
       'Ho messo in sicurezza il dominio e ricostruito il sito da zero, su una tecnologia moderna che non ha i punti deboli del vecchio WordPress.',
@@ -73,8 +72,8 @@ export const casi: Caso[] = [
       'Ho collegato le campagne Google e il tracciamento: ogni richiesta arriva con la sua provenienza, così il titolare vede da dove vengono i clienti.',
     ],
     risultato: [
-      'Le pagine spam sono sparite da Google e il nome JD Events torna a mostrare il sito vero.',
-      'Il sito porta richieste da aziende vere: tra le prime, EIFFEL S.p.A. per l’anniversario dei 65 anni con circa 500 invitati, e diverse richieste arrivate da ChatGPT e dalla ricerca normale.',
+      'Le pagine spam non compaiono più nelle ricerche Google e il nome JD Events torna a mostrare il sito vero.',
+      'Il sito porta richieste da aziende vere: tra le prime, un’azienda di Parma per l’anniversario dei 65 anni con circa 500 invitati, e diverse richieste arrivate da ChatGPT e dalla ricerca normale.',
       'Da cliente in emergenza è diventato una collaborazione continuativa su sito, campagne e visibilità.',
     ],
     screenshot: undefined,
@@ -94,7 +93,7 @@ export const casi: Caso[] = [
       { valore: '0 €', etichetta: 'spesi in pubblicità per queste visite' },
     ],
     problema: [
-      'Senza sito, l’impresa esisteva solo per chi la conosceva già. Chi cercava un’impresa su Google trovava i concorrenti.',
+      'Chi cerca un’impresa di ristrutturazioni su Google scrive il lavoro e il nome del paese. Per comparire bisogna avere una pagina che risponda proprio a quella ricerca.',
     ],
     fatto: [
       'Ho costruito il sito con una pagina per ogni servizio e per ogni paese della zona, collegate tra loro in modo che Google le trovi tutte.',

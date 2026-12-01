@@ -11,9 +11,9 @@
 Per energia, fotovoltaico e impianti elettrici lavora in esclusiva con un solo cliente e non accetta altre imprese di questi settori.
 
 ## Casi studio
-- [Eco Efficiency, fotovoltaico in Toscana](https://rifo-dev.it/casi-studio/ecoefficiency): 23 richieste vere a novembre 2026 con 841 € di pubblicità, circa 36 € a richiesta; contratti chiusi da richieste arrivate dal sito.
-- [JD Events, eventi aziendali a Firenze](https://rifo-dev.it/casi-studio/jd-events): sito bucato con 53 pagine spam di casinò, ricostruito e ripulito su Google; oggi porta richieste da aziende.
-- [Ristrutturazioni Saronno](https://rifo-dev.it/casi-studio/ristrutturazioni-saronno): pagine per servizio e paese, circa 8.000 apparizioni su Google e 96 visite in 90 giorni senza pubblicità.
+- [Eco Efficiency, fotovoltaico in Toscana](https://www.rifo-dev.it/casi-studio/ecoefficiency): 23 richieste vere a novembre 2026 con 841 € di pubblicità, circa 36 € a richiesta; contratti chiusi da richieste arrivate dal sito.
+- [JD Events, eventi aziendali a Firenze](https://www.rifo-dev.it/casi-studio/jd-events): sito bucato con 53 pagine spam di casinò, ricostruito; le pagine spam non compaiono più su Google; oggi porta richieste da aziende.
+- [Ristrutturazioni Saronno](https://www.rifo-dev.it/casi-studio/ristrutturazioni-saronno): pagine per servizio e paese, circa 8.000 apparizioni su Google e 96 visite in 90 giorni senza pubblicità.
 
 ## Contatti
-- [Contatti](https://rifo-dev.it/contatti)
+- [Contatti](https://www.rifo-dev.it/contatti)

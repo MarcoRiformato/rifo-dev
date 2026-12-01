@@ -48,7 +48,7 @@ export function WhatsAppButton({
   )
 }
 
-// Always-visible button on phones, bottom right.
+// Always-visible button below lg, where the header button is hidden.
 export function WhatsAppFloating() {
   return (
     <a
@@ -57,7 +57,7 @@ export function WhatsAppFloating() {
       rel="noopener noreferrer"
       aria-label="Scrivimi su WhatsApp"
       onClick={() => track('whatsapp_click', { where: 'floating' })}
-      className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-xl shadow-green-900/20 transition hover:bg-[#178a49] md:hidden"
+      className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-xl shadow-green-900/20 transition hover:bg-[#178a49] lg:hidden"
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>

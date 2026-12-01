@@ -216,8 +216,7 @@ export function Esclusiva() {
           Energia, fotovoltaico ed elettrico: lavoro in esclusiva
         </h2>
         <p className="mt-2 text-base text-zinc-700 dark:text-zinc-300">
-          In questi settori lavoro con un solo cliente e non prendo altre imprese. Chi lavora con me
-          sa che non sto aiutando un suo concorrente.
+          In questi settori lavoro con un solo cliente e non prendo altre imprese.
         </p>
       </div>
     </Container>
