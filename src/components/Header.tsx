@@ -14,6 +14,7 @@ import {
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
+import { WhatsAppButton } from '@/components/WhatsApp'
 import avatarImage from '@/images/X.png'
 
 function CloseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -112,7 +113,7 @@ function MobileNavigation(
         className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-white p-8 ring-1 ring-zinc-900/5 duration-150 data-closed:scale-95 data-closed:opacity-0 data-enter:ease-out data-leave:ease-in dark:bg-zinc-900 dark:ring-zinc-800"
       >
         <div className="flex flex-row-reverse items-center justify-between">
-          <PopoverButton aria-label="Close menu" className="-m-1 p-1">
+          <PopoverButton aria-label="Chiudi menu" className="-m-1 p-1">
             <CloseIcon className="h-6 w-6 text-zinc-500 dark:text-zinc-400" />
           </PopoverButton>
           <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
@@ -121,9 +122,10 @@ function MobileNavigation(
         </div>
         <nav className="mt-6">
           <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-            <MobileNavItem href="/about">Chi sono</MobileNavItem>
-            <MobileNavItem href="/articles">Articoli</MobileNavItem>
-            <MobileNavItem href="/projects">Progetti</MobileNavItem>
+            <MobileNavItem href="/#servizi">Servizi</MobileNavItem>
+            <MobileNavItem href="/#casi-studio">Risultati</MobileNavItem>
+            <MobileNavItem href="/#chi-sono">Chi sono</MobileNavItem>
+            <MobileNavItem href="/contatti">Contatti</MobileNavItem>
           </ul>
         </nav>
       </PopoverPanel>
@@ -145,7 +147,7 @@ function NavItem({
       <Link
         href={href}
         className={clsx(
-          'relative block px-3 py-2 transition',
+          'relative block px-3 py-2 whitespace-nowrap transition',
           isActive
             ? 'text-teal-500 dark:text-teal-400'
             : 'hover:text-teal-500 dark:hover:text-teal-400',
@@ -164,9 +166,10 @@ function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
   return (
     <nav {...props}>
       <ul className="flex rounded-full bg-white/90 px-3 text-sm font-medium text-zinc-800 ring-1 shadow-lg shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/about">Chi sono</NavItem>
-        <NavItem href="/articles">Articoli</NavItem>
-        <NavItem href="/projects">Progetti</NavItem>
+        <NavItem href="/#servizi">Servizi</NavItem>
+        <NavItem href="/#casi-studio">Risultati</NavItem>
+        <NavItem href="/#chi-sono">Chi sono</NavItem>
+        <NavItem href="/contatti">Contatti</NavItem>
       </ul>
     </nav>
   )
@@ -184,7 +187,7 @@ function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label={mounted ? `Switch to ${otherTheme} theme` : 'Toggle theme'}
+      aria-label={mounted ? `Passa al tema ${otherTheme === 'dark' ? 'scuro' : 'chiaro'}` : 'Cambia tema'}
       className="group rounded-full bg-white/90 px-3 py-2 ring-1 shadow-lg shadow-zinc-800/5 ring-zinc-900/5 backdrop-blur-sm transition dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20"
       onClick={() => setTheme(otherTheme)}
     >
@@ -424,7 +427,12 @@ export function Header() {
                 <MobileNavigation className="pointer-events-auto md:hidden" />
                 <DesktopNavigation className="pointer-events-auto hidden md:block" />
               </div>
-              <div className="flex justify-end md:flex-1">
+              <div className="flex justify-end gap-3 md:flex-1">
+                <div className="pointer-events-auto hidden lg:block">
+                  <WhatsAppButton where="header" className="px-4 py-2 text-sm">
+                    WhatsApp
+                  </WhatsAppButton>
+                </div>
                 <div className="pointer-events-auto">
                   <ThemeToggle />
                 </div>

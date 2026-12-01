@@ -1,5 +1,6 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { WhatsAppFloating } from '@/components/WhatsApp'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -14,6 +15,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <main className="flex-auto">{children}</main>
         <Footer />
       </div>
+      <WhatsAppFloating />
     </>
   )
 }

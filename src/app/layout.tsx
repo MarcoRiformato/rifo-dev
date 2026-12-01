@@ -3,21 +3,50 @@ import Script from 'next/script'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { SITE_URL } from '@/lib/site'
 
 import '@/styles/tailwind.css'
 
+const description =
+  'Porto richieste di preventivo vere a imprese di serramenti, ristrutturazioni, edilizia, cucine e bagni: campagne Google, visibilità su Google e ChatGPT, siti con preventivatore. Sai sempre quanto ti costa ogni richiesta.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    template: '%s - Marco Riformato',
-    default:
-      'Marco Riformato - Sviluppatore web, project manager e consulente digitale',
+    template: '%s · Marco Riformato',
+    default: 'Richieste di preventivo per imprese edili e serramenti · Marco Riformato',
   },
-  description:
-    'Sono Marco Riformato, sviluppatore web e consulente digitale. Porto online idee di business con metodo e velocità, facendo salire il traffico e trasformando i click in clienti. Do visibilità alle attività locali su Google e sulle mappe.',
+  description,
   alternates: {
-    types: {
-      'application/rss+xml': `${process.env.NEXT_PUBLIC_SITE_URL}/feed.xml`,
-    },
+    canonical: '/',
+    types: { 'application/rss+xml': `${SITE_URL}/feed.xml` },
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'it_IT',
+    url: SITE_URL,
+    siteName: 'Marco Riformato',
+    title: 'Ti porto richieste di preventivo vere, a un costo chiaro',
+    description,
+  },
+}
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#servizio`,
+  name: 'Marco Riformato',
+  url: SITE_URL,
+  description,
+  telephone: '+393885686658',
+  areaServed: { '@type': 'Country', name: 'Italia' },
+  address: { '@type': 'PostalAddress', addressRegion: 'Toscana', addressLocality: "Isola d'Elba", addressCountry: 'IT' },
+  knowsAbout: ['Google Ads', 'SEO locale', 'Visibilità su ChatGPT e AI', 'Siti web con preventivatore', 'Lead generation per imprese edili'],
+  founder: {
+    '@type': 'Person',
+    name: 'Marco Riformato',
+    url: SITE_URL,
+    sameAs: ['https://www.linkedin.com/in/marco-riformato/'],
   },
 }
 
@@ -27,9 +56,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+    <html lang="it" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-FPQQ73NS00"

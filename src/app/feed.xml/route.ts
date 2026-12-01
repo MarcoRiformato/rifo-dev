@@ -2,12 +2,10 @@ import assert from 'assert'
 import * as cheerio from 'cheerio'
 import { Feed } from 'feed'
 
-export async function GET(req: Request) {
-  let siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+import { SITE_URL } from '@/lib/site'
 
-  if (!siteUrl) {
-    throw Error('Missing NEXT_PUBLIC_SITE_URL environment variable')
-  }
+export async function GET(req: Request) {
+  let siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL
 
   let author = {
     name: 'Marco Riformato',
