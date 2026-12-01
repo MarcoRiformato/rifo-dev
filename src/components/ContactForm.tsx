@@ -10,7 +10,15 @@ const field =
   'mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 shadow-xs focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'
 const label = 'block text-sm font-medium text-zinc-800 dark:text-zinc-200'
 
-export function ContactForm({ source = 'home' }: { source?: string }) {
+export function ContactForm({
+  source = 'home',
+  attivita,
+  submitLabel = 'Richiamami',
+}: {
+  source?: string
+  attivita?: string // set on sector landings: skips the business-type question
+  submitLabel?: string
+}) {
   const router = useRouter()
   const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle')
 
@@ -40,22 +48,26 @@ export function ContactForm({ source = 'home' }: { source?: string }) {
         </label>
         <input id="nome" name="nome" required autoComplete="name" className={field} />
       </div>
-      <div>
-        <label htmlFor="attivita" className={label}>
-          Di cosa si occupa la tua impresa?
-        </label>
-        <select id="attivita" name="attivita" required defaultValue="" className={field}>
-          <option value="" disabled>
-            Scegli
-          </option>
-          <option>Serramenti e infissi</option>
-          <option>Ristrutturazioni</option>
-          <option>Edilizia</option>
-          <option>Cucine</option>
-          <option>Bagni</option>
-          <option>Altro</option>
-        </select>
-      </div>
+      {attivita ? (
+        <input type="hidden" name="attivita" value={attivita} />
+      ) : (
+        <div>
+          <label htmlFor="attivita" className={label}>
+            Di cosa si occupa la tua impresa?
+          </label>
+          <select id="attivita" name="attivita" required defaultValue="" className={field}>
+            <option value="" disabled>
+              Scegli
+            </option>
+            <option>Serramenti e infissi</option>
+            <option>Ristrutturazioni</option>
+            <option>Edilizia</option>
+            <option>Cucine</option>
+            <option>Bagni</option>
+            <option>Altro</option>
+          </select>
+        </div>
+      )}
       <div>
         <label htmlFor="telefono" className={label}>
           Telefono
@@ -96,7 +108,7 @@ export function ContactForm({ source = 'home' }: { source?: string }) {
         disabled={status === 'sending'}
         className="w-full rounded-full bg-zinc-900 px-5 py-3 text-base font-semibold text-white transition hover:bg-zinc-700 disabled:opacity-60 dark:bg-teal-600 dark:hover:bg-teal-500"
       >
-        {status === 'sending' ? 'Invio in corso…' : 'Richiamami'}
+        {status === 'sending' ? 'Invio in corso…' : submitLabel}
       </button>
       {status === 'error' && (
         <div role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-200">

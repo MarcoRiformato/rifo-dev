@@ -120,13 +120,15 @@ export function Servizi() {
   )
 }
 
-export function Casi() {
+export function Casi({
+  intro = 'Imprese vere, numeri presi dai loro dati. Clicca per leggere com’è andata.',
+}: {
+  intro?: string
+}) {
   return (
     <Container className="mt-24 sm:mt-32" id="casi-studio">
       <h2 className={h2}>Risultati, con nomi e numeri</h2>
-      <p className={`${lead} max-w-2xl`}>
-        Imprese vere, numeri presi dai loro dati. Clicca per leggere com&apos;è andata.
-      </p>
+      <p className={`${lead} max-w-2xl`}>{intro}</p>
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
         {casi.map((c) => (
           <Link
@@ -287,12 +289,12 @@ export const faq = [
   },
 ]
 
-export function Faq() {
+export function Faq({ items = faq }: { items?: { q: string; a: string }[] }) {
   return (
     <Container className="mt-24 sm:mt-32">
       <h2 className={h2}>Domande frequenti</h2>
       <div className="mt-10 max-w-3xl divide-y divide-zinc-200 dark:divide-zinc-700/60">
-        {faq.map((f) => (
+        {items.map((f) => (
           <details key={f.q} className="group py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-zinc-800 dark:text-zinc-100">
               <h3>{f.q}</h3>

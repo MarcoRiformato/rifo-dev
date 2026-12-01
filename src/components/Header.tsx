@@ -247,7 +247,10 @@ function Avatar({
 }
 
 export function Header() {
-  let isHomePage = usePathname() === '/'
+  let pathname = usePathname()
+  let isHomePage = pathname === '/'
+  // Landings (/per-...) show no site menu: links away lose ad traffic.
+  let isLanding = pathname.startsWith('/per-')
 
   let headerRef = useRef<React.ElementRef<'div'>>(null)
   let avatarRef = useRef<React.ElementRef<'div'>>(null)
@@ -424,11 +427,15 @@ export function Header() {
                 )}
               </div>
               <div className="flex flex-1 justify-end md:justify-center">
-                <MobileNavigation className="pointer-events-auto md:hidden" />
-                <DesktopNavigation className="pointer-events-auto hidden md:block" />
+                {!isLanding && (
+                  <>
+                    <MobileNavigation className="pointer-events-auto md:hidden" />
+                    <DesktopNavigation className="pointer-events-auto hidden md:block" />
+                  </>
+                )}
               </div>
               <div className="flex justify-end gap-3 md:flex-1">
-                <div className="pointer-events-auto hidden lg:block">
+                <div className={clsx('pointer-events-auto', isLanding ? 'hidden sm:block' : 'hidden lg:block')}>
                   <WhatsAppButton where="header" className="px-4 py-2 text-sm">
                     WhatsApp
                   </WhatsAppButton>
