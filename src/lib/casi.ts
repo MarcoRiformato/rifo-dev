@@ -14,6 +14,8 @@ export interface Caso {
   risultato: string[]
   screenshot?: string
   screenshotAlt?: string
+  fonte: string // shown on the page: where the numbers come from
+  aggiornato: string // ISO date the numbers were last checked
 }
 
 export const casi: Caso[] = [
@@ -48,6 +50,8 @@ export const casi: Caso[] = [
     ],
     screenshot: undefined,
     screenshotAlt: 'Riepilogo delle richieste di Eco Efficiency',
+    fonte: 'database delle richieste del sito e account Google Ads del cliente',
+    aggiornato: '2026-11-22',
   },
   {
     slug: 'jd-events',
@@ -78,6 +82,8 @@ export const casi: Caso[] = [
     ],
     screenshot: undefined,
     screenshotAlt: 'Il nuovo sito di JD Events e Google ripulito',
+    fonte: 'Google Search Console e richieste ricevute dal sito',
+    aggiornato: '2026-12-01',
   },
   {
     slug: 'ristrutturazioni-saronno',
@@ -108,6 +114,8 @@ export const casi: Caso[] = [
     ],
     screenshot: '/screenshots/ristrutturazioni-saronno.png',
     screenshotAlt: 'Il sito di Ristrutturazioni Saronno',
+    fonte: 'elenco delle richieste tenuto dall’impresa e Google Search Console',
+    aggiornato: '2026-12-01',
   },
 ]
 

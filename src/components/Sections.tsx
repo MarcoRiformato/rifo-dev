@@ -265,7 +265,7 @@ export function ChiSono() {
 export const faq = [
   {
     q: 'Quanto costa?',
-    a: 'Ci sono due voci: il budget pubblicitario, che paghi direttamente a Google, e il mio lavoro. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
+    a: 'Ci sono due voci: il mio lavoro, da 400 € al mese, e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
   },
   {
     q: 'In quanto tempo arrivano le prime richieste?',

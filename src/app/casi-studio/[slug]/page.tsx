@@ -6,6 +6,7 @@ import { Container } from '@/components/Container'
 import { Contatti, ScreenshotCaso } from '@/components/Sections'
 import { WhatsAppButton } from '@/components/WhatsApp'
 import { casi, getCaso } from '@/lib/casi'
+import { SITE_URL } from '@/lib/site'
 
 export function generateStaticParams() {
   return casi.map((c) => ({ slug: c.slug }))
@@ -38,8 +39,42 @@ export default function CasoStudio({ params }: { params: { slug: string } }) {
   const c = getCaso(params.slug)
   if (!c) notFound()
 
+  const url = `${SITE_URL}/casi-studio/${c.slug}`
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        headline: c.titolo,
+        description: c.sintesi,
+        url,
+        inLanguage: 'it-IT',
+        dateModified: c.aggiornato,
+        author: { '@id': `${SITE_URL}/#marco` },
+        publisher: { '@id': `${SITE_URL}/#servizio` },
+        about: { '@type': 'Organization', name: c.cliente, url: c.sito },
+        ...(c.screenshot && { image: `${SITE_URL}${c.screenshot}` }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Risultati', item: `${SITE_URL}/#casi-studio` },
+          { '@type': 'ListItem', position: 3, name: c.cliente, item: url },
+        ],
+      },
+    ],
+  }
+  const aggiornato = new Date(c.aggiornato).toLocaleDateString('it-IT', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Container className="mt-16 sm:mt-24">
         <article className="max-w-3xl">
           <p className="text-base text-zinc-500 dark:text-zinc-400">
@@ -54,7 +89,8 @@ export default function CasoStudio({ params }: { params: { slug: string } }) {
             {c.cliente} · {c.settore} ·{' '}
             <a href={c.sito} target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-600">
               {c.sito.replace(/^https?:\/\/(www\.)?/, '')}
-            </a>
+            </a>{' '}
+            · Di Marco Riformato · Aggiornato il {aggiornato}
           </p>
           <p className="mt-6 text-xl text-zinc-700 dark:text-zinc-300">{c.sintesi}</p>
 
@@ -66,6 +102,7 @@ export default function CasoStudio({ params }: { params: { slug: string } }) {
               </p>
             ))}
           </div>
+          <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">Fonte dei numeri: {c.fonte}.</p>
 
           <div className="mt-10">
             <ScreenshotCaso src={c.screenshot} alt={c.screenshotAlt ?? c.cliente} />

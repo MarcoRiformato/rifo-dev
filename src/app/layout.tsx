@@ -33,21 +33,35 @@ export const metadata: Metadata = {
 
 const orgJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${SITE_URL}/#servizio`,
-  name: 'Marco Riformato',
-  url: SITE_URL,
-  description,
-  telephone: '+393885686658',
-  areaServed: { '@type': 'Country', name: 'Italia' },
-  address: { '@type': 'PostalAddress', addressRegion: 'Toscana', addressLocality: "Isola d'Elba", addressCountry: 'IT' },
-  knowsAbout: ['Google Ads', 'SEO locale', 'Visibilità su ChatGPT e AI', 'Siti web con preventivatore', 'Lead generation per imprese edili'],
-  founder: {
-    '@type': 'Person',
-    name: 'Marco Riformato',
-    url: SITE_URL,
-    sameAs: ['https://www.linkedin.com/in/marco-riformato/'],
-  },
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#servizio`,
+      name: 'Marco Riformato',
+      url: SITE_URL,
+      description,
+      telephone: '+393885686658',
+      areaServed: { '@type': 'Country', name: 'Italia' },
+      address: { '@type': 'PostalAddress', addressRegion: 'Toscana', addressCountry: 'IT' },
+      knowsAbout: ['Google Ads', 'SEO locale', 'Visibilità su ChatGPT e AI', 'Siti web con preventivatore', 'Lead generation per imprese edili'],
+      founder: { '@id': `${SITE_URL}/#marco` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#marco`,
+      name: 'Marco Riformato',
+      url: `${SITE_URL}/#chi-sono`,
+      sameAs: ['https://www.linkedin.com/in/marco-riformato/'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#sito`,
+      name: 'Marco Riformato',
+      url: SITE_URL,
+      inLanguage: 'it-IT',
+      publisher: { '@id': `${SITE_URL}/#servizio` },
+    },
+  ],
 }
 
 export default function RootLayout({

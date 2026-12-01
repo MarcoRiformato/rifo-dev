@@ -47,6 +47,8 @@ export default function LandingPage({ params }: { params: { landing: string } })
       name: l.metaTitle,
       description: l.metaDescription,
       url: `${SITE_URL}/${l.slug}`,
+      serviceType: 'Richieste di preventivo da Google',
+      audience: { '@type': 'BusinessAudience', name: `Imprese di ${l.attivita.toLowerCase()}` },
       areaServed: { '@type': 'Country', name: 'Italia' },
       provider: { '@id': `${SITE_URL}/#servizio` },
     },
