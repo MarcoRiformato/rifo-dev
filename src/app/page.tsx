@@ -8,9 +8,11 @@ import {
   Faq,
   faq,
   Hero,
+  NumeriClienti,
   Problemi,
   Servizi,
 } from '@/components/Sections'
+import { StrumentoAIHome } from '@/components/StrumentoAI'
 
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -30,9 +32,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Hero />
+      <NumeriClienti />
       <Problemi />
       <Servizi />
       <Casi />
+      <StrumentoAIHome />
       <ComeFunziona />
       <Costo />
       <Esclusiva />

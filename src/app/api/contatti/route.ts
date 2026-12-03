@@ -6,8 +6,7 @@ import nodemailer from 'nodemailer'
 const clean = (v: unknown, max: number) =>
   typeof v === 'string' ? v.trim().slice(0, max) : ''
 
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 export async function POST(request: NextRequest) {
   let body: Record<string, unknown>
@@ -27,16 +26,30 @@ export async function POST(request: NextRequest) {
   const source = clean(body.source, 60)
   const page = clean(body.page, 500)
 
-  if (!nome || !attivita || !/^[+\d][\d\s./-]{5,}$/.test(telefono) || !body.privacy) {
-    return NextResponse.json({ error: 'Dati mancanti o non validi' }, { status: 400 })
+  if (
+    !nome ||
+    !attivita ||
+    !/^[+\d][\d\s./-]{5,}$/.test(telefono) ||
+    !body.privacy
+  ) {
+    return NextResponse.json(
+      { error: 'Dati mancanti o non validi' },
+      { status: 400 },
+    )
   }
 
   const user = process.env.GMAIL_USER
   const pass = process.env.GMAIL_APP_PASSWORD
   const to = process.env.ADMIN_EMAIL || user
   if (!user || !pass || !to) {
-    console.error('contatti: GMAIL_USER / GMAIL_APP_PASSWORD not set, lead not sent', { nome, telefono })
-    return NextResponse.json({ error: 'Invio non configurato' }, { status: 500 })
+    console.error(
+      'contatti: GMAIL_USER / GMAIL_APP_PASSWORD not set, lead not sent',
+      { nome, telefono },
+    )
+    return NextResponse.json(
+      { error: 'Invio non configurato' },
+      { status: 500 },
+    )
   }
 
   const rows: [string, string][] = [
@@ -49,16 +62,22 @@ export async function POST(request: NextRequest) {
   ]
 
   try {
-    await nodemailer.createTransport({ service: 'gmail', auth: { user, pass } }).sendMail({
-      from: `rifo-dev.it <${user}>`,
-      to,
-      subject: `Nuova richiesta: ${nome} (${attivita})`,
-      text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
-      html: `<table>${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`,
-    })
+    await nodemailer
+      .createTransport({ service: 'gmail', auth: { user, pass } })
+      .sendMail({
+        from: `rifo-dev.it <${user}>`,
+        to,
+        subject: `Nuova richiesta: ${nome} (${attivita})`,
+        text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
+        html: `<table>${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`,
+      })
   } catch (err) {
     // Logged so the lead is not lost if the mail fails.
-    console.error('contatti: send failed', { nome, attivita, telefono, messaggio }, err)
+    console.error(
+      'contatti: send failed',
+      { nome, attivita, telefono, messaggio },
+      err,
+    )
     return NextResponse.json({ error: 'Invio non riuscito' }, { status: 502 })
   }
 

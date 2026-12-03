@@ -1,17 +1,26 @@
 'use client'
 
 import clsx from 'clsx'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { LuPhoneCall } from 'react-icons/lu'
 
 import { WHATSAPP_URL } from '@/lib/site'
 
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void
+    dataLayer?: unknown[]
+    clarity?: (...args: unknown[]) => void
   }
 }
 
+// One call feeds GA4 (gtag), GTM triggers (dataLayer custom event) and Clarity (filterable session event).
 export function track(event: string, params?: Record<string, unknown>) {
   window.gtag?.('event', event, params)
+  window.dataLayer?.push({ event: `rd_${event}`, ...params })
+  if (typeof window.clarity === 'function') window.clarity('event', event)
 }
 
 export function WhatsAppIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
@@ -61,5 +70,45 @@ export function WhatsAppFloating() {
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>
+  )
+}
+
+// Sticker that follows you bottom-right on every page, above the mobile WhatsApp button.
+// It steps aside while an element marked data-nascondi-adesivo is on screen (it has its own buttons).
+export function AdesivoChiamata() {
+  const path = usePathname()
+  const [nascosto, setNascosto] = useState(false)
+
+  useEffect(() => {
+    setNascosto(false)
+    const zone = document.querySelectorAll('[data-nascondi-adesivo]')
+    if (!zone.length) return
+    const visibili = new Set<Element>()
+    const obs = new IntersectionObserver((voci) => {
+      voci.forEach((v) =>
+        v.isIntersecting ? visibili.add(v.target) : visibili.delete(v.target),
+      )
+      setNascosto(visibili.size > 0)
+    })
+    zone.forEach((z) => obs.observe(z))
+    return () => obs.disconnect()
+  }, [path])
+
+  if (path === '/contatti' || path === '/grazie') return null
+  return (
+    <Link
+      // landings (/per-…) have the form on the page: never send the visitor away
+      href={path.startsWith('/per-') ? '#modulo' : '/contatti'}
+      aria-hidden={nascosto || undefined}
+      tabIndex={nascosto ? -1 : undefined}
+      data-track="adesivo_click"
+      className={clsx(
+        'fixed right-4 bottom-[5.25rem] z-40 inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-black/20 bg-lime-300 px-4 py-2.5 text-sm font-semibold text-black shadow-xl shadow-black/50 transition duration-300 hover:rotate-0 hover:bg-lime-200 lg:bottom-6 lg:px-5 lg:py-3 lg:text-base',
+        nascosto && 'pointer-events-none translate-y-6 opacity-0',
+      )}
+    >
+      <LuPhoneCall aria-hidden="true" className="h-4 w-4 flex-none" />
+      Prenota una chiamata
+    </Link>
   )
 }

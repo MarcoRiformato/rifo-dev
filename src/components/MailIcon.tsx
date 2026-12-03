@@ -18,5 +18,5 @@ export function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
         className="stroke-zinc-400 dark:stroke-zinc-500"
       />
     </svg>
-  );
-} 
+  )
+}

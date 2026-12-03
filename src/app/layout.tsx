@@ -1,4 +1,5 @@
 import { type Metadata } from 'next'
+import { Inter, JetBrains_Mono } from 'next/font/google'
 import Script from 'next/script'
 
 import { Providers } from '@/app/providers'
@@ -7,6 +8,17 @@ import { SITE_URL } from '@/lib/site'
 
 import '@/styles/tailwind.css'
 
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+})
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jet',
+  display: 'swap',
+})
+
 const description =
   'Porto richieste di preventivo vere a imprese di serramenti, ristrutturazioni, edilizia, cucine e bagni: campagne Google, visibilità su Google e ChatGPT, siti con preventivatore. Sai sempre quanto ti costa ogni richiesta.'
 
@@ -14,7 +26,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     template: '%s · Marco Riformato',
-    default: 'Richieste di preventivo per imprese edili e serramenti · Marco Riformato',
+    default:
+      'Richieste di preventivo per imprese edili e serramenti · Marco Riformato',
   },
   description,
   alternates: {
@@ -42,8 +55,18 @@ const orgJsonLd = {
       description,
       telephone: '+393885686658',
       areaServed: { '@type': 'Country', name: 'Italia' },
-      address: { '@type': 'PostalAddress', addressRegion: 'Toscana', addressCountry: 'IT' },
-      knowsAbout: ['Google Ads', 'SEO locale', 'Visibilità su ChatGPT e AI', 'Siti web con preventivatore', 'Lead generation per imprese edili'],
+      address: {
+        '@type': 'PostalAddress',
+        addressRegion: 'Toscana',
+        addressCountry: 'IT',
+      },
+      knowsAbout: [
+        'Google Ads',
+        'SEO locale',
+        'Visibilità su ChatGPT e AI',
+        'Siti web con preventivatore',
+        'Lead generation per imprese edili',
+      ],
       founder: { '@id': `${SITE_URL}/#marco` },
     },
     {
@@ -70,9 +93,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="it" className="h-full antialiased" suppressHydrationWarning>
+    <html
+      lang="it"
+      className={`dark h-full antialiased scheme-dark ${inter.variable} ${mono.variable}`}
+    >
       <head>
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
@@ -90,7 +115,25 @@ export default function RootLayout({
             gtag('config', 'G-FPQQ73NS00');
           `}
         </Script>
-        
+
+        {/* Google Tag Manager: GA4 stays on gtag above, GTM is for extra tags (Ads, Meta) */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5J3QWFC3');`}
+        </Script>
+
+        {/* Microsoft Clarity */}
+        <Script id="ms-clarity" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){
+c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "znf2f7esct");`}
+        </Script>
+
         {/* Hotjar */}
         <Script id="hotjar-tracking" strategy="afterInteractive">
           {`
@@ -105,7 +148,15 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
+      <body className="flex h-full bg-[#07080a] font-sans text-zinc-300">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5J3QWFC3"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         <Providers>
           <div className="flex w-full">
             <Layout>{children}</Layout>

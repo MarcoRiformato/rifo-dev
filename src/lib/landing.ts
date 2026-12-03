@@ -74,7 +74,7 @@ export const landings: Landing[] = [
       },
       {
         q: 'Quanto devo spendere al mese?',
-        a: 'Ci sono due voci: la pubblicità, che paghi direttamente a Google, e il mio lavoro. Prima di partire ti stimo quante richieste puoi aspettarti nella tua zona e a che costo, così decidi coi numeri davanti.',
+        a: 'Ci sono due voci: il mio lavoro, da 400 € al mese, e la pubblicità, che paghi direttamente a Google. Prima di partire ti stimo quante richieste puoi aspettarti nella tua zona e a che costo, così decidi coi numeri davanti.',
       },
       {
         q: 'Devo avere già un sito?',

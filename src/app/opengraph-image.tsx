@@ -2,7 +2,8 @@ import { ImageResponse } from 'next/og'
 
 // edge: the Node prerender of next/og fails on Windows ("Invalid URL" loading its font).
 export const runtime = 'edge'
-export const alt = 'Marco Riformato: richieste di preventivo vere, a un costo chiaro'
+export const alt =
+  'Marco Riformato: richieste di preventivo vere, a un costo chiaro'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 

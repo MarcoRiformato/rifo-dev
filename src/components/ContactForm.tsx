@@ -7,7 +7,7 @@ import { useRouter } from 'next/navigation'
 import { track, WhatsAppButton } from '@/components/WhatsApp'
 
 const field =
-  'mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 shadow-xs focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'
+  'mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 shadow-xs focus:border-lime-300 focus:ring-2 focus:ring-lime-300/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'
 const label = 'block text-sm font-medium text-zinc-800 dark:text-zinc-200'
 
 export function ContactForm({
@@ -36,6 +36,7 @@ export function ContactForm({
       track('generate_lead', { source })
       router.push('/grazie')
     } catch {
+      track('form_errore', { source })
       setStatus('error')
     }
   }
@@ -46,7 +47,13 @@ export function ContactForm({
         <label htmlFor="nome" className={label}>
           Nome e cognome
         </label>
-        <input id="nome" name="nome" required autoComplete="name" className={field} />
+        <input
+          id="nome"
+          name="nome"
+          required
+          autoComplete="name"
+          className={field}
+        />
       </div>
       {attivita ? (
         <input type="hidden" name="attivita" value={attivita} />
@@ -55,7 +62,13 @@ export function ContactForm({
           <label htmlFor="attivita" className={label}>
             Di cosa si occupa la tua impresa?
           </label>
-          <select id="attivita" name="attivita" required defaultValue="" className={field}>
+          <select
+            id="attivita"
+            name="attivita"
+            required
+            defaultValue=""
+            className={field}
+          >
             <option value="" disabled>
               Scegli
             </option>
@@ -84,7 +97,8 @@ export function ContactForm({
       </div>
       <div>
         <label htmlFor="messaggio" className={label}>
-          Zona e cosa vorresti ottenere <span className="font-normal text-zinc-500">(facoltativo)</span>
+          Zona e cosa vorresti ottenere{' '}
+          <span className="font-normal text-zinc-500">(facoltativo)</span>
         </label>
         <textarea id="messaggio" name="messaggio" rows={3} className={field} />
       </div>
@@ -94,10 +108,15 @@ export function ContactForm({
         <input id="sito_web" name="sito_web" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="flex gap-3 text-sm text-zinc-600 dark:text-zinc-400">
-        <input type="checkbox" name="privacy" required className="mt-1 h-4 w-4 flex-none accent-teal-600" />
+        <input
+          type="checkbox"
+          name="privacy"
+          required
+          className="mt-1 h-4 w-4 flex-none accent-lime-300"
+        />
         <span>
           Ho letto l&apos;
-          <Link href="/privacy" className="underline hover:text-teal-600">
+          <Link href="/privacy" className="underline hover:text-lime-300">
             informativa privacy
           </Link>{' '}
           e accetto di essere ricontattato.
@@ -106,14 +125,23 @@ export function ContactForm({
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full rounded-full bg-zinc-900 px-5 py-3 text-base font-semibold text-white transition hover:bg-zinc-700 disabled:opacity-60 dark:bg-teal-600 dark:hover:bg-teal-500"
+        className="w-full rounded-full bg-lime-300 px-5 py-3 text-base font-semibold text-black transition hover:bg-lime-200 disabled:opacity-60"
       >
         {status === 'sending' ? 'Invio in corso…' : submitLabel}
       </button>
       {status === 'error' && (
-        <div role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-200">
-          <p>Il messaggio non è partito. Scrivimi direttamente su WhatsApp, rispondo lo stesso.</p>
-          <WhatsAppButton where="form_error" className="mt-3 px-4 py-2 text-sm" />
+        <div
+          role="alert"
+          className="rounded-lg bg-red-50 p-4 text-sm text-red-800 dark:bg-red-950/40 dark:text-red-200"
+        >
+          <p>
+            Il messaggio non è partito. Scrivimi direttamente su WhatsApp,
+            rispondo lo stesso.
+          </p>
+          <WhatsAppButton
+            where="form_error"
+            className="mt-3 px-4 py-2 text-sm"
+          />
         </div>
       )}
     </form>

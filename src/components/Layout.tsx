@@ -1,21 +1,24 @@
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
-import { WhatsAppFloating } from '@/components/WhatsApp'
+import { Tracciamento } from '@/components/Tracciamento'
+import { AdesivoChiamata, WhatsAppFloating } from '@/components/WhatsApp'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="fixed inset-0 flex justify-center sm:px-8">
-        <div className="flex w-full max-w-7xl lg:px-8">
-          <div className="w-full bg-white ring-1 ring-zinc-100 dark:bg-zinc-900 dark:ring-zinc-300/20" />
-        </div>
-      </div>
+      {/* dashboard backdrop: faint grid fading out below the fold */}
+      <div
+        aria-hidden="true"
+        className="bg-grid pointer-events-none fixed inset-x-0 top-0 h-[48rem]"
+      />
       <div className="relative flex w-full flex-col">
         <Header />
         <main className="flex-auto">{children}</main>
         <Footer />
       </div>
       <WhatsAppFloating />
+      <AdesivoChiamata />
+      <Tracciamento />
     </>
   )
 }
