@@ -115,8 +115,8 @@ export default function LandingPage({
             </ul>
             <p className="mt-8 border-l-2 border-lime-300 pl-4 text-base text-zinc-300">
               Per un&apos;impresa di ristrutturazioni vicino a Saronno:{' '}
-              <strong>115 richieste in sei mesi</strong>, già{' '}
-              <strong>3 lavori chiusi</strong>.{' '}
+              <strong>344 contatti da Google</strong>, già{' '}
+              <strong>3 lavori chiusi per 19.500 €</strong>.{' '}
               <Link
                 href="/casi-studio/ristrutturazioni-saronno"
                 className="text-lime-300 underline-offset-4 hover:underline"

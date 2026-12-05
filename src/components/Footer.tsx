@@ -35,7 +35,12 @@ export function Footer() {
           >
             WhatsApp {WHATSAPP_DISPLAY}
           </a>
-          <p>&copy; {new Date().getFullYear()} Marco Riformato</p>
+          <a href="mailto:marco.riformato@gmail.com" className="hover:text-white">
+            marco.riformato@gmail.com
+          </a>
+          <p>
+            &copy; {new Date().getFullYear()} Marco Riformato · P.IVA 07335600487
+          </p>
         </div>
       </div>
     </footer>

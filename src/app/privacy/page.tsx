@@ -14,8 +14,12 @@ export default function Privacy() {
       <div className="prose max-w-3xl dark:prose-invert">
         <h1>Informativa privacy</h1>
         <p>
-          Titolare del trattamento: Marco Riformato. Per qualsiasi richiesta sui
-          tuoi dati puoi scrivermi su WhatsApp al 388 568 6658.
+          Titolare del trattamento: Marco Riformato, P.IVA 07335600487. Per
+          qualsiasi richiesta sui tuoi dati puoi scrivermi a{' '}
+          <a href="mailto:marco.riformato@gmail.com">
+            marco.riformato@gmail.com
+          </a>{' '}
+          o su WhatsApp al 388 568 6658.
         </p>
         <h2>Quali dati raccolgo</h2>
         <p>
@@ -36,7 +40,7 @@ export default function Privacy() {
         </p>
         <h2>Statistiche</h2>
         <p>
-          Il sito usa Google Analytics e Hotjar per capire come viene usato
+          Il sito usa Google Analytics, Microsoft Clarity e Hotjar per capire come viene usato
           (pagine viste, clic sui pulsanti). Questi servizi possono usare
           cookie.
         </p>

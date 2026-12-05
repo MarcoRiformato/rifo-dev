@@ -225,7 +225,11 @@ export function Hero() {
 
 export function NumeriClienti() {
   const items = [
-    ['115', 'richieste in sei mesi', 'Ristrutturazioni Saronno'],
+    [
+      '344',
+      'contatti da Google in otto mesi e mezzo',
+      'Ristrutturazioni Saronno',
+    ],
     ['+1.600%', 'apparizioni nelle risposte AI di Google', 'Eco Efficiency'],
     ['+440%', 'clic da Google senza pubblicità', 'JD Events'],
     ['+111%', 'prenotazioni, a parità di turisti', 'Fattoria Bonaparte'],
@@ -438,10 +442,10 @@ export function Servizi() {
         >
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {[
-              ['115', 'arrivate', 'text-white'],
-              ['7', 'preventivi aperti', 'text-white'],
+              ['344', 'contatti', 'text-white'],
+              ['106', 'richieste gestite', 'text-white'],
+              ['10', 'preventivi inviati', 'text-white'],
               ['3', 'lavori chiusi', 'text-lime-300'],
-              ['28', 'scartate subito', 'text-zinc-500'],
             ].map(([v, e, c]) => (
               <div key={e} className="rounded-lg bg-white/5 p-3">
                 <p
@@ -454,7 +458,7 @@ export function Servizi() {
             ))}
           </div>
           <p className="mt-3 font-mono text-xs text-zinc-500">
-            Ristrutturazioni Saronno · marzo–settembre 2026 · dati reali
+            Ristrutturazioni Saronno · marzo–novembre 2026 · dati reali
           </p>
         </Modulo>
       </div>
@@ -745,10 +749,12 @@ export function Costo() {
               Ogni mese ti dico quante richieste sono arrivate, quanto è costata
               ognuna e quante sono diventate lavori. Per un’impresa di
               ristrutturazioni vicino a Saronno,{' '}
-              <strong className="text-white">115 richieste in sei mesi</strong>{' '}
-              sono diventate tre lavori chiusi e sette preventivi aperti. Quanto
-              costa una richiesta nel tuo settore dipende da zona e concorrenza:
-              te lo stimo prima di partire, e{' '}
+              <strong className="text-white">
+                344 contatti in otto mesi e mezzo, a meno di 7 € l’uno
+              </strong>
+              , sono diventati 10 preventivi e 3 lavori chiusi. Quanto costa una
+              richiesta nel tuo settore dipende da zona e concorrenza: te lo
+              stimo prima di partire, e{' '}
               <Link
                 href="/contatti"
                 className="font-semibold text-lime-300 underline-offset-4 hover:underline"
@@ -763,7 +769,7 @@ export function Costo() {
           <p className="text-sm text-zinc-400">Il mio lavoro</p>
           <p className="mt-1 flex items-baseline gap-2">
             <span className="text-base text-zinc-400">da</span>
-            <span className={`${num} text-5xl sm:text-6xl`}>400 €</span>
+            <span className={`${num} text-5xl sm:text-6xl`}>400 €</span>
             <span className="text-base text-zinc-400">al mese</span>
           </p>
           <dl className="mt-5 space-y-4 border-t border-white/10 pt-5">
@@ -908,7 +914,7 @@ export function ChiSono() {
 export const faq = [
   {
     q: 'Quanto costa?',
-    a: 'Ci sono due voci: il mio lavoro, da 400 € al mese, e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
+    a: 'Ci sono due voci: il mio lavoro, da 400 € al mese, e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
   },
   {
     q: 'In quanto tempo arrivano le prime richieste?',

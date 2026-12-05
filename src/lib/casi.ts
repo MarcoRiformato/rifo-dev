@@ -196,16 +196,24 @@ export const casi: Caso[] = [
     cliente: 'Ristrutturazioni Saronno',
     settore: 'Ristrutturazioni e tetti, tra Varese, Milano e Brianza',
     sito: 'https://www.ristrutturazionisaronno.it',
-    titolo: '115 richieste in sei mesi, e i primi lavori già chiusi',
+    titolo:
+      '344 contatti da Google, e circa 15 € di lavori per ogni euro di pubblicità',
     sintesi:
-      'Un’impresa di ristrutturazioni dell’area di Saronno che voleva lavori nella sua zona. Tra marzo e settembre 2026 sono arrivate 115 richieste tra annunci Google e sito: tre sono già lavori chiusi, sette preventivi sono aperti.',
+      'Un’impresa di ristrutturazioni dell’area di Saronno che voleva lavori nella sua zona. Tra marzo e novembre 2026 gli annunci di Google hanno portato 344 contatti, 10 preventivi inviati per oltre 130.000 € e 3 lavori chiusi per 19.500 €, con circa 1.280 € di pubblicità.',
     numeri: [
       {
-        valore: '115',
-        etichetta: 'richieste di preventivo, marzo–settembre 2026',
+        valore: '344',
+        etichetta:
+          'contatti da Google tra telefonate e messaggi, marzo–novembre 2026',
       },
-      { valore: '3', etichetta: 'lavori già chiusi' },
-      { valore: '7', etichetta: 'preventivi inviati e ancora aperti' },
+      {
+        valore: '19.500 €',
+        etichetta: 'di lavori acquisiti con 3 lavori chiusi (valore firmato)',
+      },
+      {
+        valore: '~15 €',
+        etichetta: 'di lavori chiusi per ogni euro di pubblicità',
+      },
     ],
     problema: [
       'Chi cerca un’impresa di ristrutturazioni su Google scrive il lavoro e il nome del paese. Per comparire bisogna avere una pagina che risponda proprio a quella ricerca, o un annuncio che esca proprio lì.',
@@ -213,13 +221,14 @@ export const casi: Caso[] = [
     fatto: [
       'Ho costruito il sito con una pagina per ogni servizio e per ogni paese della zona, collegate tra loro in modo che Google le trovi tutte.',
       'Ho attivato gli annunci dei Servizi locali di Google, quelli che compaiono in cima alla ricerca con il telefono dell’impresa.',
-      'Ogni richiesta finisce in un **unico elenco con la sua fase**: da contattare, preventivo inviato, chiuso, perso. Così si vede subito quali lavori arrivano e quali conviene lasciar perdere.',
+      'Ogni richiesta finisce in un **CRM con la sua fase**: da contattare, preventivo inviato, chiuso, perso. Così si vede subito quali lavori arrivano e quali conviene lasciar perdere.',
       'Ho preparato uno strumento che controlla ogni settimana in che posizione esce il sito per le ricerche che contano.',
     ],
     risultato: [
-      'Tra marzo e settembre 2026 sono arrivate **115 richieste**: 106 dagli annunci locali di Google e 9 dal modulo del sito.',
-      '**Tre sono già diventate lavori** e sette preventivi sono ancora aperti. Non tutte erano buone: 28 erano lavori troppo piccoli o fuori zona, _ed è proprio l’elenco a dirlo subito_.',
-      'In più il sito si fa trovare da solo: negli ultimi 90 giorni è comparso circa 8.000 volte nelle ricerche Google, senza pubblicità.',
+      'Tra marzo e novembre 2026 gli annunci dei Servizi locali di Google hanno portato **344 contatti** tra telefonate e messaggi, a **meno di 7 € l’uno**.',
+      '**106 richieste** sono state gestite e seguite una per una nel CRM. Ne sono usciti **10 preventivi inviati, per un valore di oltre 130.000 €**.',
+      '**3 lavori chiusi, per 19.500 € di lavori acquisiti**, con circa 1.280 € di pubblicità in tutto: _ogni euro speso ha portato circa 15 € di lavori chiusi_.',
+      'In più il sito si fa trovare da solo: dalla messa online di febbraio è comparso **16.900 volte** nelle ricerche Google e ha ricevuto 305 clic, senza pubblicità.',
     ],
     screenshot: '/screenshots/ristrutturazioni-saronno.png',
     screenshotAlt: 'Il sito di Ristrutturazioni Saronno',
@@ -231,10 +240,6 @@ export const casi: Caso[] = [
           'Search Console, dalla messa online di febbraio a novembre 2026, senza pubblicità.',
         numeri: [
           {
-            valore: '+167%',
-            etichetta: 'apparizioni in autunno rispetto alla primavera',
-          },
-          {
             valore: '16.900',
             etichetta: 'apparizioni su Google dalla messa online',
           },
@@ -242,8 +247,9 @@ export const casi: Caso[] = [
         ],
       },
     ],
-    fonte: 'elenco delle richieste tenuto dall’impresa e Google Search Console',
-    aggiornato: '2026-12-01',
+    fonte:
+      'CRM delle richieste tenuto dall’impresa, Google Annunci di Servizi Locali e Google Search Console',
+    aggiornato: '2026-12-04',
   },
   {
     slug: 'fattoria-bonaparte',
@@ -277,7 +283,7 @@ export const casi: Caso[] = [
     ],
     fatto: [
       'Ho fatto il sito nuovo da zero, con centinaia di pagine su prodotti, vini e zona, e ho curato la scheda Google.',
-      'Per tutta la stagione ho seguito le campagne su Facebook e Instagram. Per gli eventi della domenica, come il maialino allo spiedo, ho fatto campagne dedicate con data e piatto precisi: in media 100–150 € a evento.',
+      'Per tutta la stagione ho seguito le campagne su Facebook e Instagram. Per gli eventi della domenica, come il maialino allo spiedo, ho fatto campagne dedicate con data e piatto precisi: in media 100–150 € a evento.',
       'Ho misurato l’effetto vero incrociando cassa e agenda delle prenotazioni: periodi con più e meno pubblicità messi a confronto, a parità di turisti sull’isola.',
       'Ho costruito uno strumento che prevede l’incasso del mese giorno per giorno, partendo dalle presenze negli hotel dell’isola, dal meteo e dal giorno della settimana. Dice quando una giornata copre i costi e quando conviene restare chiusi, e si corregge da solo sera per sera con gli incassi veri.',
       'Accanto c’è un assistente AI per la ristorazione: caricando i prodotti venduti mostra cosa vende di più e di meno, quali piatti vanno insieme, che prezzi fare, a che ore e con quali turni conviene aprire.',
@@ -285,7 +291,7 @@ export const casi: Caso[] = [
     risultato: [
       'A giugno e a settembre gli hotel dell’isola erano pieni allo stesso modo. Con più pubblicità, a settembre le prenotazioni al giorno sono passate **da 0,9 a 1,9 (+111%)**, e su 100 clienti quelli che avevano prenotato sono passati da 5,8 a 10,3.',
       'La campagna principale ha riportato **circa 3 euro di incasso per ogni euro speso**, quando per andare in pari a quest’attività basta meno di 1,5.',
-      'Gli eventi della domenica sono andati ancora meglio: su una decina, ogni euro di pubblicità ne ha riportati in media da 5 a 8 di incasso, cioè un ritorno **tra il 500 e l’800%**. Uno, misurato al centesimo: _150 € di inserzione, 849 € di incasso._ Il 20 settembre è stata la domenica migliore dell’anno, +144% rispetto a una domenica normale.',
+      'Gli eventi della domenica sono andati ancora meglio: su una decina, ogni euro di pubblicità ne ha riportati in media da 5 a 8 di incasso, cioè un ritorno **tra il 500 e l’800%**. Uno, misurato al centesimo: _150 € di inserzione, 849 € di incasso._ Il 20 settembre è stata la domenica migliore dell’anno, +144% rispetto a una domenica normale.',
       '_Non tutto ha reso subito_: la prima campagna, a inizio estate, è arrivata appena sopra il pareggio. La seconda, a parità di condizioni, ha portato circa il doppio delle prenotazioni per ogni euro.',
       'Anche Google lavora da solo: 3.050 clic in 16 mesi senza pubblicità, +36% ad agosto–settembre 2026 rispetto al 2025, e posizione media 2,1 per “azienda agricola elba”.',
     ],
