@@ -40,7 +40,7 @@ export default function Privacy() {
         </p>
         <h2>Statistiche</h2>
         <p>
-          Il sito usa Google Analytics, Microsoft Clarity e Hotjar per capire come viene usato
+          Il sito usa Google Analytics e Microsoft Clarity per capire come viene usato
           (pagine viste, clic sui pulsanti). Questi servizi possono usare
           cookie.
         </p>
