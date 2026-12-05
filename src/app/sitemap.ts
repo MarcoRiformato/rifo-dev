@@ -2,7 +2,6 @@ import { type MetadataRoute } from 'next'
 
 import { getAllArticles } from '@/lib/articles'
 import { casi } from '@/lib/casi'
-import { landings } from '@/lib/landing'
 import { SITE_URL } from '@/lib/site'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -16,7 +15,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: c.aggiornato,
       priority: 0.8,
     })),
-    ...landings.map((l) => ({ url: `${SITE_URL}/${l.slug}`, priority: 0.8 })),
     { url: `${SITE_URL}/articles`, priority: 0.3 },
     ...articles.map((a) => ({
       url: `${SITE_URL}/articles/${a.slug}`,

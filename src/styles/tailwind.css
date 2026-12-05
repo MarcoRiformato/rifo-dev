@@ -62,3 +62,72 @@
     mask-image: linear-gradient(to bottom, black 40%, transparent);
   }
 }
+
+/* home section backdrops (Fondo): each one borrows the idea of a different reference site */
+@layer components {
+  .fondo {
+    mask-image: linear-gradient(to bottom, transparent, black 18%, black 82%, transparent);
+  }
+  /* Next.js Conf: a perspective floor grid running to the horizon */
+  .fondo-hero {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.2) 1px, transparent 1px) 0 0 / 56px 56px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.2) 1px, transparent 1px) center 0 / 56px 56px;
+    transform: perspective(500px) rotateX(48deg);
+    transform-origin: 50% 100%;
+    mask-image: linear-gradient(to bottom, transparent 5%, black 55%, black 80%, transparent);
+  }
+  /* Raycast: diagonal light streaks in red, from the side of the problems (first version) */
+  .fondo-problemi {
+    background:
+      repeating-linear-gradient(115deg, transparent 0 46px, rgb(248 113 113 / 0.16) 46px 52px, transparent 52px 90px),
+      radial-gradient(ellipse 45% 60% at 85% 50%, rgb(248 113 113 / 0.14), transparent 70%);
+    mask-image: radial-gradient(ellipse 45% 65% at 82% 50%, black 20%, transparent 75%);
+    filter: blur(2px);
+  }
+  /* halftone dot field (2026 trend): lime dots shrinking away from the top right */
+  .fondo-servizi {
+    background: url('/fondi/mezzatinta.svg') right 40px / 960px auto no-repeat;
+    mask-image: linear-gradient(to bottom, transparent 30px, black 130px, black 80%, transparent);
+  }
+  /* Stripe: a skewed colour band running behind the section */
+  .fondo-casi {
+    background: linear-gradient(100deg, rgb(190 242 100 / 0.22), rgb(52 211 153 / 0.17) 45%, rgb(34 211 238 / 0.15));
+    transform: skewY(-6deg);
+    mask-image: linear-gradient(to bottom, transparent, black 25%, black 75%, transparent);
+  }
+  /* GitHub: a contribution graph of green squares */
+  .fondo-ai {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='210' height='105'%3E%3Crect x='0' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='0' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='0' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='0' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='0' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='0' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='0' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='15' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='15' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='15' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='15' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='15' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='15' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='15' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='30' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='30' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='30' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='30' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='30' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='30' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='30' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='45' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='45' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='45' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='45' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='45' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='45' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='45' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='60' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='60' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='60' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='60' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='60' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='60' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='60' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='75' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='75' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='75' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='75' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='75' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='75' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='75' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='90' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='90' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='90' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='90' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='90' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='90' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='90' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='105' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='105' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='105' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='105' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='105' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='105' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='105' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='120' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='120' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='120' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='120' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='120' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='120' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='120' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='135' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='135' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='135' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='135' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='135' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='135' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='135' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='150' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='150' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='150' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='150' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='150' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='150' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='150' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='165' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='165' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='165' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='165' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='165' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='165' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='165' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='180' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='180' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='180' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='180' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='180' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.5'/%3E%3Crect x='180' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='180' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='195' y='0' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.15'/%3E%3Crect x='195' y='15' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='195' y='30' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='195' y='45' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.3'/%3E%3Crect x='195' y='60' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3Crect x='195' y='75' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.8'/%3E%3Crect x='195' y='90' width='12' height='12' rx='2.5' fill='rgb(190,242,100)' fill-opacity='0.04'/%3E%3C/svg%3E");
+    background-size: 210px 105px;
+    mask-image: radial-gradient(ellipse 50% 70% at 50% 50%, rgb(0 0 0 / 0.45), transparent 80%);
+  }
+  /* Raycast: a keyboard of blank keys fading out behind the steps */
+  .fondo-come {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect x='4' y='4' width='52' height='52' rx='10' fill='rgb(255,255,255)' fill-opacity='.04' stroke='rgb(255,255,255)' stroke-opacity='.2'/%3E%3Cpath d='M14 5h32' stroke='rgb(255,255,255)' stroke-opacity='.25'/%3E%3C/svg%3E");
+    background-size: 60px 60px;
+    background-position: center;
+    mask-image: radial-gradient(ellipse 65% 70% at 50% 50%, black 25%, transparent 80%);
+  }
+  /* Framer: a large blurred colour orb behind the photo */
+  .fondo-chi {
+    background:
+      radial-gradient(circle at 22% 40%, rgb(190 242 100 / 0.45), transparent 32%),
+      radial-gradient(circle at 34% 65%, rgb(34 211 238 / 0.35), transparent 30%);
+    filter: blur(30px);
+    mask-image: none;
+  }
+}
+
+/* one button only next to a conversion form: other sticky buttons step aside (set by AdesivoChiamata) */
+@layer components {
+  .nascondi-con-form {
+    transition: opacity 0.3s, translate 0.3s, visibility 0.3s;
+  }
+  [data-form-in-vista] .nascondi-con-form {
+    opacity: 0;
+    translate: 0 1.5rem;
+    pointer-events: none;
+    visibility: hidden;
+  }
+}

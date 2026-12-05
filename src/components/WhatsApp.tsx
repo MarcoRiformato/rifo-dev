@@ -57,7 +57,7 @@ export function WhatsAppButton({
   )
 }
 
-// Always-visible button below lg, where the header button is hidden.
+// Always-visible button below lg, where the header button is hidden; steps aside next to a form.
 export function WhatsAppFloating() {
   return (
     <a
@@ -66,7 +66,7 @@ export function WhatsAppFloating() {
       rel="noopener noreferrer"
       aria-label="Scrivimi su WhatsApp"
       onClick={() => track('whatsapp_click', { where: 'floating' })}
-      className="fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-xl shadow-green-900/20 transition hover:bg-[#178a49] lg:hidden"
+      className="nascondi-con-form fixed right-4 bottom-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#1f9d55] text-white shadow-xl shadow-green-900/20 transition hover:bg-[#178a49] lg:hidden"
     >
       <WhatsAppIcon className="h-7 w-7" />
     </a>
@@ -75,13 +75,16 @@ export function WhatsAppFloating() {
 
 // Sticker that follows you bottom-right on every page, above the mobile WhatsApp button.
 // It steps aside while an element marked data-nascondi-adesivo is on screen (it has its own buttons).
+// It also watches every form: while one is on screen only the form's button stays visible, so
+// <html data-form-in-vista> hides the other sticky buttons too (.nascondi-con-form).
 export function AdesivoChiamata() {
   const path = usePathname()
   const [nascosto, setNascosto] = useState(false)
 
   useEffect(() => {
     setNascosto(false)
-    const zone = document.querySelectorAll('[data-nascondi-adesivo]')
+    const html = document.documentElement
+    const zone = document.querySelectorAll('[data-nascondi-adesivo], form')
     if (!zone.length) return
     const visibili = new Set<Element>()
     const obs = new IntersectionObserver((voci) => {
@@ -89,9 +92,16 @@ export function AdesivoChiamata() {
         v.isIntersecting ? visibili.add(v.target) : visibili.delete(v.target),
       )
       setNascosto(visibili.size > 0)
+      html.toggleAttribute(
+        'data-form-in-vista',
+        [...visibili].some((z) => z.tagName === 'FORM'),
+      )
     })
     zone.forEach((z) => obs.observe(z))
-    return () => obs.disconnect()
+    return () => {
+      obs.disconnect()
+      html.removeAttribute('data-form-in-vista')
+    }
   }, [path])
 
   if (path === '/contatti' || path === '/grazie') return null

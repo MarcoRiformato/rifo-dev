@@ -9,9 +9,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
       {/* dashboard backdrop: faint grid fading out below the fold */}
       <div
         aria-hidden="true"
-        className="bg-grid pointer-events-none fixed inset-x-0 top-0 h-[48rem]"
+        className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[48rem]"
       />
-      <div className="relative flex w-full flex-col">
+      <div className="relative isolate flex w-full flex-col">
         <Header />
         <main className="flex-auto">{children}</main>
         <Footer />

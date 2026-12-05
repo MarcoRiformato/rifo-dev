@@ -103,7 +103,10 @@ export function Header() {
           )}
         </div>
         <div
-          className={clsx(isLanding ? 'hidden sm:block' : 'hidden lg:block')}
+          className={clsx(
+            'nascondi-con-form',
+            isLanding ? 'hidden sm:block' : 'hidden lg:block',
+          )}
         >
           <WhatsAppButton where="header" className="px-4 py-2 text-sm">
             WhatsApp

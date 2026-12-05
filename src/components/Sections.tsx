@@ -1,5 +1,5 @@
 // Page sections. A future landing (per campaign or sector) is a new page that composes
-// these, e.g. <Casi /> <Esclusiva /> <Contatti source="landing-serramenti" />.
+// these, e.g. <Casi /> <Esclusiva /> <Contatti source="landing-cucine" />.
 // Every number shown here comes from src/lib/casi.ts or the clients' data; mock-ups are labelled "esempio".
 import Link from 'next/link'
 import Image from 'next/image'
@@ -27,13 +27,12 @@ import { Container } from '@/components/Container'
 import { ContactForm } from '@/components/ContactForm'
 import { WhatsAppButton } from '@/components/WhatsApp'
 import { altriProgetti, casi, type Progetto } from '@/lib/casi'
-import { WHATSAPP_DISPLAY } from '@/lib/site'
 import fotoMarco from '@/images/marco.jpg'
 
 export const h2 =
   'text-3xl font-semibold tracking-tight text-white sm:text-[2.75rem] sm:leading-[1.1]'
 export const lead = 'mt-4 text-lg text-zinc-400'
-export const panel = 'rounded-2xl border border-white/10 bg-white/[0.03]'
+export const panel = 'rounded-2xl border border-white/10 bg-[#0e0f12]'
 export const num =
   'font-mono font-semibold tracking-tight whitespace-nowrap tabular-nums text-lime-300'
 export const sezione = 'mt-20 sm:mt-24'
@@ -434,35 +433,36 @@ export function Servizi() {
             </li>
           </ol>
         </Modulo>
-        <Modulo
-          className="lg:col-span-2"
-          icona={LuWorkflow}
-          titolo="Meno lavoro a mano"
-          testo="Le richieste ti arrivano con tutto quello che serve (lavoro, zona, telefono) e finiscono in un elenco ordinato, con la loro fase. Niente contatti persi tra email e foglietti."
-        >
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            {[
-              ['344', 'contatti', 'text-white'],
-              ['106', 'richieste gestite', 'text-white'],
-              ['10', 'preventivi inviati', 'text-white'],
-              ['3', 'lavori chiusi', 'text-lime-300'],
-            ].map(([v, e, c]) => (
-              <div key={e} className="rounded-lg bg-white/5 p-3">
-                <p
-                  className={`font-mono text-2xl font-semibold tabular-nums ${c}`}
-                >
-                  {v}
-                </p>
-                <p className="text-xs text-zinc-400">{e}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-3 font-mono text-xs text-zinc-500">
-            Ristrutturazioni Saronno · marzo–novembre 2026 · dati reali
-          </p>
-        </Modulo>
+        <div className="flex flex-col gap-4 lg:col-span-2">
+          <Modulo
+            icona={LuWorkflow}
+            titolo="Meno lavoro a mano"
+            testo="Le richieste ti arrivano con tutto quello che serve (lavoro, zona, telefono) e finiscono in un elenco ordinato, con la loro fase. Niente contatti persi tra email e foglietti."
+          >
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                ['344', 'contatti', 'text-white'],
+                ['106', 'richieste gestite', 'text-white'],
+                ['10', 'preventivi inviati', 'text-white'],
+                ['3', 'lavori chiusi', 'text-lime-300'],
+              ].map(([v, e, c]) => (
+                <div key={e} className="rounded-lg bg-white/5 p-3">
+                  <p
+                    className={`font-mono text-2xl font-semibold tabular-nums ${c}`}
+                  >
+                    {v}
+                  </p>
+                  <p className="text-xs text-zinc-400">{e}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 font-mono text-xs text-zinc-500">
+              Ristrutturazioni Saronno · marzo–novembre 2026 · dati reali
+            </p>
+          </Modulo>
+          <SviluppoWeb />
+        </div>
       </div>
-      <SviluppoWeb />
       <Cta where="servizi" testo="Chiedimi da dove partire" className="mt-8" />
     </Container>
   )
@@ -476,9 +476,7 @@ export function SviluppoWeb() {
     [LuWorkflow, 'Integrazioni e automazioni'],
   ]
   return (
-    <div
-      className={`mt-4 grid gap-6 p-5 sm:p-6 lg:grid-cols-[1.1fr_1fr] lg:items-center ${panel}`}
-    >
+    <div className={`flex-1 p-5 sm:p-6 ${panel}`}>
       <div>
         <h3 className="flex items-center gap-3 text-xl font-semibold text-white">
           <Icona icon={LuCode} />
@@ -501,7 +499,7 @@ export function SviluppoWeb() {
           </Link>
         </p>
       </div>
-      <ul className="grid gap-2 sm:grid-cols-2">
+      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
         {cose.map(([I, t]) => (
           <li
             key={t}
@@ -532,7 +530,7 @@ export function Casi({
           <Link
             key={c.slug}
             href={`/casi-studio/${c.slug}`}
-            className={`group grid gap-6 p-5 transition hover:border-lime-300/40 hover:bg-white/[0.05] sm:p-6 lg:grid-cols-[1fr_1.15fr] lg:items-center ${panel}`}
+            className={`group grid gap-6 p-5 transition hover:border-lime-300/40 hover:bg-[#131418] sm:p-6 lg:grid-cols-[1fr_1.15fr] lg:items-center ${panel}`}
           >
             <div>
               <p className="font-mono text-xs text-zinc-500">
@@ -797,7 +795,7 @@ export function CartelloEsclusiva({ className = '' }: { className?: string }) {
   return (
     <div
       role="note"
-      className={`flex items-center gap-4 rounded-2xl border-2 border-red-500/60 bg-red-500/[0.07] p-4 sm:gap-5 sm:p-5 ${className}`}
+      className={`flex items-center gap-4 rounded-2xl border-2 border-red-500/60 bg-[#170c0e] p-4 sm:gap-5 sm:p-5 ${className}`}
     >
       <svg
         viewBox="0 0 64 58"
@@ -975,19 +973,28 @@ export function Faq({ items = faq }: { items?: { q: string; a: string }[] }) {
 export function Contatti({ source = 'home' }: { source?: string }) {
   return (
     <Container className={sezione} id="contatti">
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
         <div>
           <h2 className={h2}>Raccontami la tua impresa</h2>
           <p className={lead}>
-            Scrivimi su WhatsApp o lascia il numero. Ti richiamo io e ti dico,
-            numeri alla mano, se e come posso portarti richieste.
+            Lascia il numero: ti richiamo io e ti dico, numeri alla mano, se e
+            come posso portarti richieste.
           </p>
-          <WhatsAppButton where={`contatti-${source}`} className="mt-6" />
-          <p className="mt-3 font-mono text-sm text-zinc-500">
-            WhatsApp {WHATSAPP_DISPLAY}
-          </p>
+          <dl className="mt-6 grid grid-cols-2 gap-2">
+            {[
+              ['344', 'contatti da Google in otto mesi e mezzo'],
+              ['~15 €', 'di lavori chiusi per ogni euro di pubblicità'],
+              ['+1.600%', 'apparizioni nelle risposte AI di Google'],
+              ['+440%', 'clic da Google senza pubblicità'],
+            ].map(([v, e]) => (
+              <div key={e} className={`px-4 py-3 ${panel}`}>
+                <dd className={`${num} text-2xl`}>{v}</dd>
+                <dt className="mt-1 text-xs text-zinc-400">{e}</dt>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="relative rounded-2xl border border-white/10 bg-zinc-900/80 p-5 sm:p-7">
+        <div className="relative rounded-2xl border border-white/10 bg-zinc-900 p-5 sm:p-6">
           <ContactForm source={source} />
         </div>
       </div>

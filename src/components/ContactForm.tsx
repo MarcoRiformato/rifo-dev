@@ -2,12 +2,13 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { LuCheck } from 'react-icons/lu'
 import { useRouter } from 'next/navigation'
 
 import { track, WhatsAppButton } from '@/components/WhatsApp'
 
 const field =
-  'mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base text-zinc-900 shadow-xs focus:border-lime-300 focus:ring-2 focus:ring-lime-300/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'
+  'mt-1 block w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900 shadow-xs focus:border-lime-300 focus:ring-2 focus:ring-lime-300/20 focus:outline-none dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'
 const label = 'block text-sm font-medium text-zinc-800 dark:text-zinc-200'
 
 export function ContactForm({
@@ -42,18 +43,34 @@ export function ContactForm({
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
-      <div>
-        <label htmlFor="nome" className={label}>
-          Nome e cognome
-        </label>
-        <input
-          id="nome"
-          name="nome"
-          required
-          autoComplete="name"
-          className={field}
-        />
+    <form onSubmit={onSubmit} className="space-y-3.5">
+      <div className="grid gap-3.5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="nome" className={label}>
+            Nome e cognome
+          </label>
+          <input
+            id="nome"
+            name="nome"
+            required
+            autoComplete="name"
+            className={field}
+          />
+        </div>
+        <div>
+          <label htmlFor="telefono" className={label}>
+            Telefono
+          </label>
+          <input
+            id="telefono"
+            name="telefono"
+            type="tel"
+            required
+            autoComplete="tel"
+            inputMode="tel"
+            className={field}
+          />
+        </div>
       </div>
       {attivita ? (
         <input type="hidden" name="attivita" value={attivita} />
@@ -82,25 +99,11 @@ export function ContactForm({
         </div>
       )}
       <div>
-        <label htmlFor="telefono" className={label}>
-          Telefono
-        </label>
-        <input
-          id="telefono"
-          name="telefono"
-          type="tel"
-          required
-          autoComplete="tel"
-          inputMode="tel"
-          className={field}
-        />
-      </div>
-      <div>
         <label htmlFor="messaggio" className={label}>
           Zona e cosa vorresti ottenere{' '}
           <span className="font-normal text-zinc-500">(facoltativo)</span>
         </label>
-        <textarea id="messaggio" name="messaggio" rows={3} className={field} />
+        <textarea id="messaggio" name="messaggio" rows={2} className={field} />
       </div>
       {/* honeypot: hidden from people, bots fill it */}
       <div aria-hidden="true" className="absolute -left-[9999px]">
@@ -129,6 +132,19 @@ export function ContactForm({
       >
         {status === 'sending' ? 'Invio in corso…' : submitLabel}
       </button>
+      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-zinc-400">
+        {['Senza impegno', 'Ti richiamo io', 'Dati mai ceduti a terzi'].map(
+          (b) => (
+            <li key={b} className="flex items-center gap-1.5">
+              <LuCheck
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-lime-300"
+              />
+              {b}
+            </li>
+          ),
+        )}
+      </ul>
       {status === 'error' && (
         <div
           role="alert"

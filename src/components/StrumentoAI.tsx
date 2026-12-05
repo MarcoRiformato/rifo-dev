@@ -175,7 +175,7 @@ export const settori: [IconType, string, string, string][] = [
 export function StrumentoAIHome() {
   return (
     <Container className="mt-20 sm:mt-24" id="strumento-ai">
-      <div className="grid gap-8 rounded-3xl border border-lime-300/20 bg-gradient-to-br from-lime-300/[0.07] to-transparent p-5 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+      <div className="grid gap-8 rounded-3xl border border-lime-300/20 bg-[#0b0c0f] bg-gradient-to-br from-lime-300/[0.07] to-transparent p-5 sm:p-8 lg:grid-cols-[1fr_1.05fr] lg:items-center">
         <div>
           <h2 className={h2}>Uno strumento AI che prevede gli incassi</h2>
           <p className={lead}>

@@ -11,6 +11,8 @@ const nextConfig = {
       { source: '/about', destination: '/#chi-sono', permanent: true },
       { source: '/projects', destination: '/#casi-studio', permanent: true },
       { source: '/thank-you', destination: '/grazie', permanent: true },
+      // the serramenti landing was removed on 2026-12-05
+      { source: '/per-serramentisti', destination: '/', permanent: true },
     ]
   },
   experimental: {

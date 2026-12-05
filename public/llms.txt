@@ -34,7 +34,6 @@ Per conoscere i casi più nel dettaglio si prenota una telefonata.
 - Progetto pilota, ancora in prova e a prezzo più conveniente per chi entra adesso: la mappa 3D del negozio (dalle foto ricostruisce il negozio in 2D e 3D, stima dove cammina la gente e propone la disposizione; in prova nell'azienda agricola Fattoria Bonaparte).
 
 ## Pagine per settore
-- [Per serramentisti](https://www.rifo-dev.it/per-serramentisti): come un'impresa di serramenti e infissi può ricevere richieste di preventivo dalla sua zona con Google, e quanto può costare ognuna.
 
 ## Contatti
 - [Contatti](https://www.rifo-dev.it/contatti)

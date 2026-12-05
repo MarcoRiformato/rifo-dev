@@ -12,6 +12,7 @@ import {
   Problemi,
   Servizi,
 } from '@/components/Sections'
+import { BarraScorrimento, Fondo } from '@/components/SfondoSezioni'
 import { StrumentoAIHome } from '@/components/StrumentoAI'
 
 const faqJsonLd = {
@@ -31,16 +32,31 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      <Hero />
+      <BarraScorrimento />
+      <Fondo tipo="hero">
+        <Hero />
+      </Fondo>
       <NumeriClienti />
-      <Problemi />
-      <Servizi />
-      <Casi />
-      <StrumentoAIHome />
-      <ComeFunziona />
+      <Fondo tipo="problemi">
+        <Problemi />
+      </Fondo>
+      <Fondo tipo="servizi">
+        <Servizi />
+      </Fondo>
+      <Fondo tipo="casi">
+        <Casi />
+      </Fondo>
+      <Fondo tipo="ai">
+        <StrumentoAIHome />
+      </Fondo>
+      <Fondo tipo="come">
+        <ComeFunziona />
+      </Fondo>
       <Costo />
       <Esclusiva />
-      <ChiSono />
+      <Fondo tipo="chi">
+        <ChiSono />
+      </Fondo>
       <Faq />
       <Contatti />
     </>
