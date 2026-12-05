@@ -21,7 +21,6 @@ import {
   h2,
   lead,
   num,
-  Pacchetti,
   panel,
   sezione,
 } from '@/components/Sections'
@@ -85,6 +84,27 @@ const compreso: [
   ],
 ]
 
+const eco: [string, string, string, string][] = [
+  [
+    'Campagne Google Ads',
+    '×2',
+    'richieste dal sito, da 17 a ottobre a 37 a novembre 2026',
+    'A novembre la pubblicità ha portato 23 richieste vere dalla zona servita.',
+  ],
+  [
+    'SEO',
+    '+410%',
+    'apparizioni su Google senza pubblicità, settembre–novembre 2026 sul 2025',
+    'Clic +111%. Posizione media da 19,8 a 9,1: dalla seconda alla prima pagina.',
+  ],
+  [
+    'GEO',
+    '+1.600%',
+    'apparizioni nelle risposte AI di Google',
+    '172 volte a settimana da settembre 2026, contro meno di 10 tra maggio e agosto.',
+  ],
+]
+
 const perChi = [
   'Fate lavori grossi per privati: bagni completi, tetti, ristrutturazioni chiavi in mano, da 8.000 € in su.',
   'Avete una persona che segue i preventivi e posto in agenda per 1–2 lavori in più al mese.',
@@ -118,7 +138,7 @@ const passi: [React.ComponentType<{ className?: string }>, string, string][] = [
 const faq = [
   {
     q: 'Quanto costa, pubblicità compresa?',
-    a: 'Il mio lavoro costa 400 € al mese più un avvio di 900 €: compreso se paghi tre mesi anticipati (1.800 €), regalato con sei (2.400 €). La pubblicità la paghi direttamente a Google, e la cifra la concordiamo dopo la stima della tua zona, così decidi coi numeri davanti.',
+    a: 'Il mio lavoro costa 400 € al mese più un avvio; i pacchetti te li mostro dopo la stima della tua zona. La pubblicità la paghi direttamente a Google, e la cifra la concordiamo dopo la stima della tua zona, così decidi coi numeri davanti.',
   },
   {
     q: 'Come funziona la garanzia?',
@@ -259,6 +279,37 @@ export default function PerRistrutturazioni() {
         </ul>
       </Container>
 
+      {/* Same services on a real client: Eco Efficiency (numbers from casi.ts) */}
+      <Container id="eco" className={sezione}>
+        <h2 className={`${h2} max-w-3xl`}>
+          Gli stessi servizi su un cliente vero
+        </h2>
+        <p className={`${lead} max-w-2xl`}>
+          Eco Efficiency, installatore di fotovoltaico in Toscana: sito,
+          campagne, SEO e GEO li seguo io.
+        </p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {eco.map(([servizio, valore, cosa, dettaglio]) => (
+            <li key={servizio} className={`p-5 sm:p-6 ${panel}`}>
+              <h3 className="text-lg font-semibold text-white">{servizio}</h3>
+              <p className={`${num} mt-3 text-4xl`}>{valore}</p>
+              <p className="mt-2 text-sm text-zinc-300">{cosa}</p>
+              <p className="mt-3 text-sm text-zinc-500">{dettaglio}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-xs text-zinc-500">
+          Fonte: database delle richieste del sito, Google Ads e Google Search
+          Console.{' '}
+          <a
+            href="/casi-studio/ecoefficiency"
+            className="text-zinc-400 underline underline-offset-4 hover:text-lime-300"
+          >
+            Il caso completo
+          </a>
+        </p>
+      </Container>
+
       {/* Guarantee, places per area, price going up */}
       <Container id="garanzia" className={sezione}>
         <div className="grid gap-4 lg:grid-cols-3">
@@ -295,14 +346,19 @@ export default function PerRistrutturazioni() {
         </div>
       </Container>
 
-      {/* Prices: the three packages */}
+      {/* Price: one honest line; packages are shown on the call, after the estimate */}
       <Container id="prezzi" className={sezione}>
         <h2 className={`${h2} max-w-3xl`}>Quanto costa</h2>
         <p className={`${lead} max-w-2xl`}>
-          400 € al mese per il mio lavoro, più l’avvio. Più mesi paghi in
-          anticipo, meno ti costa l’avvio.
+          <strong className="text-white">400 € al mese</strong> per il mio
+          lavoro, più un avvio. La pubblicità è a parte e la paghi direttamente
+          a Google. I pacchetti te li mostro dopo la stima della tua zona, così
+          decidi coi numeri davanti.
         </p>
-        <Pacchetti className="mt-8" />
+        <p className="mt-4 max-w-2xl text-sm text-zinc-400">
+          400 € fino alle prime 3 imprese o al 31 marzo 2027, poi 500 € per i
+          nuovi. Chi entra prima tiene 400 € per 12 mesi.
+        </p>
       </Container>
 
       {/* Qualifier: who this is for */}

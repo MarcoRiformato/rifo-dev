@@ -784,7 +784,8 @@ export function Costo() {
             <span className="text-base text-zinc-400">al mese</span>
           </p>
           <p className="mt-2 text-sm text-zinc-400">
-            Fino alle prime 3 imprese o al 31 marzo 2027, poi{' '}
+            Più un avvio: i pacchetti te li mostro dopo la stima della tua
+            zona. Fino alle prime 3 imprese o al 31 marzo 2027, poi{' '}
             <strong className="text-white">500 €</strong> per i nuovi.
           </p>
           <dl className="mt-5 space-y-4 border-t border-white/10 pt-5">
@@ -803,44 +804,7 @@ export function Costo() {
           </WhatsAppButton>
         </div>
       </div>
-      <Pacchetti className="mt-6" />
     </Container>
-  )
-}
-
-// The three packages from the "Piano rifo-dev edilizia" (Dec 2026). Ads are always paid to Google, apart.
-const pacchetti: [string, string, string, string][] = [
-  ['Mese per mese', '1.300 €', 'alla firma', 'Avvio 900 € più il primo mese da 400 €. Poi 400 € al mese.'],
-  ['3 mesi anticipati', '1.800 €', 'alla firma', 'Avvio compreso: risparmi 300 €. Poi 400 € al mese.'],
-  ['6 mesi anticipati', '2.400 €', 'alla firma', 'Avvio regalato: risparmi 900 €. Poi 400 € al mese.'],
-]
-
-export function Pacchetti({ className = '' }: { className?: string }) {
-  return (
-    <div className={className}>
-      <ul className="grid gap-4 md:grid-cols-3">
-        {pacchetti.map(([t, prezzo, quando, d], i) => (
-          <li
-            key={t}
-            className={`p-5 sm:p-6 ${i === 1 ? 'rounded-2xl border border-lime-300/40 bg-[#0e0f12]' : panel}`}
-          >
-            <h3 className="text-lg font-semibold text-white">{t}</h3>
-            <p className="mt-3 flex items-baseline gap-2">
-              <span className={`${num} text-4xl`}>{prezzo}</span>
-              <span className="text-sm text-zinc-400">{quando}</span>
-            </p>
-            <p className="mt-3 text-sm text-zinc-400">{d}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-sm text-zinc-400">
-        La pubblicità è sempre a parte: la paghi direttamente a Google. Dopo i
-        mesi anticipati si continua mese per mese. Prezzi validi fino alle prime
-        3 imprese o al 31 marzo 2027; poi il canone sale a 500 € per i nuovi e i
-        pacchetti diventano 1.400 €, 2.100 € e 3.000 €. Chi entra prima tiene
-        400 € al mese per 12 mesi.
-      </p>
-    </div>
   )
 }
 
@@ -966,7 +930,7 @@ export function ChiSono() {
 export const faq = [
   {
     q: 'Quanto costa?',
-    a: 'Ci sono due voci: il mio lavoro, 400 € al mese più un avvio di 900 € che è compreso se paghi tre mesi anticipati (1.800 €) e regalato con sei (2.400 €), e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
+    a: 'Ci sono due voci: il mio lavoro, 400 € al mese più un avvio (i pacchetti te li mostro dopo la stima della tua zona), e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
   },
   {
     q: 'E se le richieste non arrivano?',

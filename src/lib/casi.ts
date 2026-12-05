@@ -165,7 +165,7 @@ export const casi: Caso[] = [
             etichetta: 'richieste dal sito: da 17 a ottobre a 37 a novembre',
           },
           {
-            valore: '87%',
+            valore: '84%',
             etichetta: 'chiede il preventivo nella stessa visita',
           },
           {
