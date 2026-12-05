@@ -140,7 +140,11 @@ export function ContactForm({
         />
         <span>
           Ho letto l&apos;
-          <Link href="/privacy" className="underline hover:text-lime-300">
+          <Link
+            href="/privacy"
+            target="_blank"
+            className="underline hover:text-lime-300"
+          >
             informativa privacy
           </Link>{' '}
           e accetto di essere ricontattato.

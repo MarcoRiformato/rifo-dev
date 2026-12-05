@@ -1,4 +1,7 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/lib/site'
 
@@ -12,6 +15,25 @@ const links = [
 ] as const
 
 export function Footer() {
+  // Landings (/per-...) keep only the legal bits: no links away from the form.
+  if (usePathname().startsWith('/per-'))
+    return (
+      <footer className="mt-32 border-t border-white/5">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-5 pt-10 pb-24 text-xs text-zinc-500 sm:px-8 lg:pb-12">
+          <a
+            href="/privacy"
+            target="_blank"
+            rel="noopener"
+            className="hover:text-white"
+          >
+            Informativa privacy
+          </a>
+          <p>
+            &copy; {new Date().getFullYear()} Marco Riformato · P.IVA 07335600487
+          </p>
+        </div>
+      </footer>
+    )
   return (
     <footer className="mt-32 border-t border-white/5">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 pt-10 pb-24 sm:px-8 md:flex-row lg:pb-12">

@@ -84,12 +84,12 @@ const compreso: [
   ],
 ]
 
-const eco: [string, string, string, string][] = [
+const cliente: [string, string, string, string][] = [
   [
     'Campagne Google Ads',
-    '×2',
-    'richieste dal sito, da 17 a ottobre a 37 a novembre 2026',
-    'A novembre la pubblicità ha portato 23 richieste vere dalla zona servita.',
+    '+475%',
+    'richieste vere dalla pubblicità: da 4 a ottobre, primo mese, a 23 a novembre 2026',
+    'Contate una per una nel database del sito: niente prove, doppioni o richieste fuori zona.',
   ],
   [
     'SEO',
@@ -279,17 +279,17 @@ export default function PerRistrutturazioni() {
         </ul>
       </Container>
 
-      {/* Same services on a real client: Eco Efficiency (numbers from casi.ts) */}
-      <Container id="eco" className={sezione}>
+      {/* Same services on a real client (Eco Efficiency, unnamed here; leads counted in its DB, 5/12/2026) */}
+      <Container id="cliente" className={sezione}>
         <h2 className={`${h2} max-w-3xl`}>
           Gli stessi servizi su un cliente vero
         </h2>
         <p className={`${lead} max-w-2xl`}>
-          Eco Efficiency, installatore di fotovoltaico in Toscana: sito,
-          campagne, SEO e GEO li seguo io.
+          Un installatore di fotovoltaico in Toscana: sito, SEO e GEO li seguo
+          io, le campagne Google dal 1° ottobre 2026.
         </p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
-          {eco.map(([servizio, valore, cosa, dettaglio]) => (
+          {cliente.map(([servizio, valore, cosa, dettaglio]) => (
             <li key={servizio} className={`p-5 sm:p-6 ${panel}`}>
               <h3 className="text-lg font-semibold text-white">{servizio}</h3>
               <p className={`${num} mt-3 text-4xl`}>{valore}</p>
@@ -300,13 +300,7 @@ export default function PerRistrutturazioni() {
         </ul>
         <p className="mt-4 text-xs text-zinc-500">
           Fonte: database delle richieste del sito, Google Ads e Google Search
-          Console.{' '}
-          <a
-            href="/casi-studio/ecoefficiency"
-            className="text-zinc-400 underline underline-offset-4 hover:text-lime-300"
-          >
-            Il caso completo
-          </a>
+          Console.
         </p>
       </Container>
 

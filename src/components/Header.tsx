@@ -9,7 +9,6 @@ import {
   PopoverBackdrop,
   PopoverPanel,
 } from '@headlessui/react'
-import clsx from 'clsx'
 
 import { WhatsAppButton } from '@/components/WhatsApp'
 import avatarImage from '@/images/marco.jpg'
@@ -69,7 +68,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-[#07080a]/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-3">
+        {/* on landings the logo is not a link either: no way out but the form */}
+        <Link
+          href={isLanding ? '#hero' : '/'}
+          className="flex items-center gap-3"
+        >
           <Image
             src={avatarImage}
             alt=""
@@ -102,16 +105,13 @@ export function Header() {
             </>
           )}
         </div>
-        <div
-          className={clsx(
-            'nascondi-con-form',
-            isLanding ? 'hidden sm:block' : 'hidden lg:block',
-          )}
-        >
-          <WhatsAppButton where="header" className="px-4 py-2 text-sm">
-            WhatsApp
-          </WhatsAppButton>
-        </div>
+        {!isLanding && (
+          <div className="nascondi-con-form hidden lg:block">
+            <WhatsAppButton where="header" className="px-4 py-2 text-sm">
+              WhatsApp
+            </WhatsAppButton>
+          </div>
+        )}
       </div>
     </header>
   )
