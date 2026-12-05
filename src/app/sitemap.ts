@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: SITE_URL, priority: 1 },
     { url: `${SITE_URL}/contatti`, priority: 0.8 },
+    { url: `${SITE_URL}/per-ristrutturazioni`, priority: 0.9 },
     { url: `${SITE_URL}/strumento-ai`, priority: 0.8 },
     ...casi.map((c) => ({
       url: `${SITE_URL}/casi-studio/${c.slug}`,

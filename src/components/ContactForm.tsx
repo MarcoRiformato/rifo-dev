@@ -98,6 +98,27 @@ export function ContactForm({
           </select>
         </div>
       )}
+      {/* qualifying question from the sales plan: under 300 € a month is not the right client */}
+      <div>
+        <label htmlFor="spesa" className={label}>
+          Quanto spendete oggi al mese per trovare clienti?
+        </label>
+        <select
+          id="spesa"
+          name="spesa"
+          required
+          defaultValue=""
+          className={field}
+        >
+          <option value="" disabled>
+            Scegli
+          </option>
+          <option>Niente, lavoriamo col passaparola</option>
+          <option>Meno di 300 €</option>
+          <option>Da 300 a 1.000 €</option>
+          <option>Più di 1.000 €</option>
+        </select>
+      </div>
       <div>
         <label htmlFor="messaggio" className={label}>
           Zona e cosa vorresti ottenere{' '}
@@ -133,17 +154,16 @@ export function ContactForm({
         {status === 'sending' ? 'Invio in corso…' : submitLabel}
       </button>
       <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-zinc-400">
-        {['Senza impegno', 'Ti richiamo io', 'Dati mai ceduti a terzi'].map(
-          (b) => (
-            <li key={b} className="flex items-center gap-1.5">
-              <LuCheck
-                aria-hidden="true"
-                className="h-3.5 w-3.5 text-lime-300"
-              />
-              {b}
-            </li>
-          ),
-        )}
+        {[
+          'Senza impegno',
+          'Garanzia di 60 giorni sulla stima',
+          'Dati mai ceduti a terzi',
+        ].map((b) => (
+          <li key={b} className="flex items-center gap-1.5">
+            <LuCheck aria-hidden="true" className="h-3.5 w-3.5 text-lime-300" />
+            {b}
+          </li>
+        ))}
       </ul>
       {status === 'error' && (
         <div

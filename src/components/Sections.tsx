@@ -12,11 +12,13 @@ import {
   LuFileText,
   LuInbox,
   LuLayoutDashboard,
+  LuMapPin,
   LuMegaphone,
   LuMousePointerClick,
   LuPhoneCall,
   LuRocket,
   LuSearch,
+  LuShieldCheck,
   LuShoppingCart,
   LuSmartphone,
   LuWaves,
@@ -331,7 +333,8 @@ export function Servizi() {
     <Container className={sezione} id="servizi">
       <h2 className={`${h2} max-w-3xl`}>Cosa faccio per te</h2>
       <p className={`${lead} max-w-2xl`}>
-        Quattro cose, tutte con lo stesso scopo:{' '}
+        Campagne, visibilità su Google e ChatGPT e il sito: tutto compreso nel
+        canone, con un solo scopo:{' '}
         <strong className="text-white">
           più richieste di preventivo, a un costo che conosci
         </strong>
@@ -726,6 +729,16 @@ export function Costo() {
       'Stima per la tua zona',
       'Prima di partire, senza impegno: quante richieste aspettarti e a che costo.',
     ],
+    [
+      LuShieldCheck,
+      'Garanzia di 60 giorni sulla stima',
+      'Se nei primi 60 giorni arriva meno della metà delle richieste stimate, il mese dopo non lo paghi. Vale se spendi il budget concordato e richiami chi chiede entro 24 ore.',
+    ],
+    [
+      LuMapPin,
+      'Una sola impresa per zona',
+      'Per ogni tipo di lavoro. 3 posti nel primo trimestre 2027.',
+    ],
   ]
   return (
     <Container className={sezione} id="prezzo">
@@ -769,6 +782,10 @@ export function Costo() {
             <span className="text-base text-zinc-400">da</span>
             <span className={`${num} text-5xl sm:text-6xl`}>400 €</span>
             <span className="text-base text-zinc-400">al mese</span>
+          </p>
+          <p className="mt-2 text-sm text-zinc-400">
+            Fino alle prime 3 imprese o al 31 marzo 2027, poi{' '}
+            <strong className="text-white">500 €</strong> per i nuovi.
           </p>
           <dl className="mt-5 space-y-4 border-t border-white/10 pt-5">
             {voci.map(([I, t, d]) => (
@@ -912,7 +929,11 @@ export function ChiSono() {
 export const faq = [
   {
     q: 'Quanto costa?',
-    a: 'Ci sono due voci: il mio lavoro, da 400 € al mese, e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
+    a: 'Ci sono due voci: il mio lavoro, 400 € al mese fino alle prime 3 imprese o al 31 marzo 2027 (poi 500 € per i nuovi), e il budget pubblicitario, che paghi direttamente a Google. Prima di partire ti do una stima di quante richieste aspettarti e a che costo, così decidi coi numeri.',
+  },
+  {
+    q: 'E se le richieste non arrivano?',
+    a: 'C’è una garanzia sulla stima: se nei primi 60 giorni arriva meno della metà delle richieste stimate, il mese dopo non lo paghi e continuo finché non ci arriviamo. Vale se spendi in pubblicità il budget concordato e richiami chi chiede entro 24 ore.',
   },
   {
     q: 'In quanto tempo arrivano le prime richieste?',
@@ -936,18 +957,28 @@ export const faq = [
   },
 ]
 
-export function Faq({ items = faq }: { items?: { q: string; a: string }[] }) {
+export function Faq({
+  items = faq,
+  whatsapp = true, // landings keep a single CTA: no WhatsApp here
+}: {
+  items?: { q: string; a: string }[]
+  whatsapp?: boolean
+}) {
   return (
     <Container id="faq" className={sezione}>
       <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
         <div>
           <h2 className={h2}>Domande frequenti</h2>
-          <p className="mt-4 text-base text-zinc-400">
-            Non trovi la tua domanda?
-          </p>
-          <WhatsAppButton where="faq" className="mt-3">
-            Chiedimelo su WhatsApp
-          </WhatsAppButton>
+          {whatsapp && (
+            <>
+              <p className="mt-4 text-base text-zinc-400">
+                Non trovi la tua domanda?
+              </p>
+              <WhatsAppButton where="faq" className="mt-3">
+                Chiedimelo su WhatsApp
+              </WhatsAppButton>
+            </>
+          )}
         </div>
         <div className="divide-y divide-white/10 border-y border-white/10">
           {items.map((f) => (

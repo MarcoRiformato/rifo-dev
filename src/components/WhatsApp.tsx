@@ -59,6 +59,8 @@ export function WhatsAppButton({
 
 // Always-visible button below lg, where the header button is hidden; steps aside next to a form.
 export function WhatsAppFloating() {
+  // landings (/per-…) keep one call to action: the form
+  if (usePathname().startsWith('/per-')) return null
   return (
     <a
       href={WHATSAPP_URL}

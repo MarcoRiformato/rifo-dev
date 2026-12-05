@@ -29,6 +29,66 @@ export interface Caso {
 
 export const casi: Caso[] = [
   {
+    slug: 'ristrutturazioni-saronno',
+    cliente: 'Ristrutturazioni Saronno',
+    settore: 'Ristrutturazioni e tetti, tra Varese, Milano e Brianza',
+    sito: 'https://www.ristrutturazionisaronno.it',
+    titolo:
+      '344 contatti da Google, e circa 15 € di lavori per ogni euro di pubblicità',
+    sintesi:
+      'Un’impresa di ristrutturazioni dell’area di Saronno che voleva lavori nella sua zona. Tra marzo e novembre 2026 gli annunci di Google hanno portato 344 contatti, 10 preventivi inviati per oltre 130.000 € e 3 lavori chiusi per 19.500 €, con circa 1.280 € di pubblicità.',
+    numeri: [
+      {
+        valore: '344',
+        etichetta:
+          'contatti da Google tra telefonate e messaggi, marzo–novembre 2026',
+      },
+      {
+        valore: '19.500 €',
+        etichetta: 'di lavori acquisiti con 3 lavori chiusi (valore firmato)',
+      },
+      {
+        valore: '~15 €',
+        etichetta: 'di lavori chiusi per ogni euro di pubblicità',
+      },
+    ],
+    problema: [
+      'Chi cerca un’impresa di ristrutturazioni su Google scrive il lavoro e il nome del paese. Per comparire bisogna avere una pagina che risponda proprio a quella ricerca, o un annuncio che esca proprio lì.',
+    ],
+    fatto: [
+      'Ho costruito il sito con una pagina per ogni servizio e per ogni paese della zona, collegate tra loro in modo che Google le trovi tutte.',
+      'Ho attivato gli annunci dei Servizi locali di Google, quelli che compaiono in cima alla ricerca con il telefono dell’impresa.',
+      'Ogni richiesta finisce in un **CRM con la sua fase**: da contattare, preventivo inviato, chiuso, perso. Così si vede subito quali lavori arrivano e quali conviene lasciar perdere.',
+      'Ho preparato uno strumento che controlla ogni settimana in che posizione esce il sito per le ricerche che contano.',
+    ],
+    risultato: [
+      'Tra marzo e novembre 2026 gli annunci dei Servizi locali di Google hanno portato **344 contatti** tra telefonate e messaggi, a **meno di 7 € l’uno**.',
+      '**106 richieste** sono state gestite e seguite una per una nel CRM. Ne sono usciti **10 preventivi inviati, per un valore di oltre 130.000 €**.',
+      '**3 lavori chiusi, per 19.500 € di lavori acquisiti**, con circa 1.280 € di pubblicità in tutto: _ogni euro speso ha portato circa 15 € di lavori chiusi_.',
+      'In più il sito si fa trovare da solo: dalla messa online di febbraio è comparso **16.900 volte** nelle ricerche Google e ha ricevuto 305 clic, senza pubblicità.',
+    ],
+    screenshot: '/screenshots/ristrutturazioni-saronno.png',
+    screenshotAlt: 'Il sito di Ristrutturazioni Saronno',
+    schermate: [
+      {
+        src: '/screenshots/saronno-gsc.jpg',
+        alt: 'Search Console di ristrutturazionisaronno.it dalla messa online a novembre 2026',
+        didascalia:
+          'Search Console, dalla messa online di febbraio a novembre 2026, senza pubblicità.',
+        numeri: [
+          {
+            valore: '16.900',
+            etichetta: 'apparizioni su Google dalla messa online',
+          },
+          { valore: '305', etichetta: 'clic senza pubblicità' },
+        ],
+      },
+    ],
+    fonte:
+      'CRM delle richieste tenuto dall’impresa, Google Annunci di Servizi Locali e Google Search Console',
+    aggiornato: '2026-12-04',
+  },
+  {
     slug: 'ecoefficiency',
     cliente: 'Eco Efficiency',
     settore: 'Impianti fotovoltaici, Toscana',
@@ -190,66 +250,6 @@ export const casi: Caso[] = [
     ],
     fonte: 'Google Search Console, Google Ads e richieste ricevute dal sito',
     aggiornato: '2026-12-03',
-  },
-  {
-    slug: 'ristrutturazioni-saronno',
-    cliente: 'Ristrutturazioni Saronno',
-    settore: 'Ristrutturazioni e tetti, tra Varese, Milano e Brianza',
-    sito: 'https://www.ristrutturazionisaronno.it',
-    titolo:
-      '344 contatti da Google, e circa 15 € di lavori per ogni euro di pubblicità',
-    sintesi:
-      'Un’impresa di ristrutturazioni dell’area di Saronno che voleva lavori nella sua zona. Tra marzo e novembre 2026 gli annunci di Google hanno portato 344 contatti, 10 preventivi inviati per oltre 130.000 € e 3 lavori chiusi per 19.500 €, con circa 1.280 € di pubblicità.',
-    numeri: [
-      {
-        valore: '344',
-        etichetta:
-          'contatti da Google tra telefonate e messaggi, marzo–novembre 2026',
-      },
-      {
-        valore: '19.500 €',
-        etichetta: 'di lavori acquisiti con 3 lavori chiusi (valore firmato)',
-      },
-      {
-        valore: '~15 €',
-        etichetta: 'di lavori chiusi per ogni euro di pubblicità',
-      },
-    ],
-    problema: [
-      'Chi cerca un’impresa di ristrutturazioni su Google scrive il lavoro e il nome del paese. Per comparire bisogna avere una pagina che risponda proprio a quella ricerca, o un annuncio che esca proprio lì.',
-    ],
-    fatto: [
-      'Ho costruito il sito con una pagina per ogni servizio e per ogni paese della zona, collegate tra loro in modo che Google le trovi tutte.',
-      'Ho attivato gli annunci dei Servizi locali di Google, quelli che compaiono in cima alla ricerca con il telefono dell’impresa.',
-      'Ogni richiesta finisce in un **CRM con la sua fase**: da contattare, preventivo inviato, chiuso, perso. Così si vede subito quali lavori arrivano e quali conviene lasciar perdere.',
-      'Ho preparato uno strumento che controlla ogni settimana in che posizione esce il sito per le ricerche che contano.',
-    ],
-    risultato: [
-      'Tra marzo e novembre 2026 gli annunci dei Servizi locali di Google hanno portato **344 contatti** tra telefonate e messaggi, a **meno di 7 € l’uno**.',
-      '**106 richieste** sono state gestite e seguite una per una nel CRM. Ne sono usciti **10 preventivi inviati, per un valore di oltre 130.000 €**.',
-      '**3 lavori chiusi, per 19.500 € di lavori acquisiti**, con circa 1.280 € di pubblicità in tutto: _ogni euro speso ha portato circa 15 € di lavori chiusi_.',
-      'In più il sito si fa trovare da solo: dalla messa online di febbraio è comparso **16.900 volte** nelle ricerche Google e ha ricevuto 305 clic, senza pubblicità.',
-    ],
-    screenshot: '/screenshots/ristrutturazioni-saronno.png',
-    screenshotAlt: 'Il sito di Ristrutturazioni Saronno',
-    schermate: [
-      {
-        src: '/screenshots/saronno-gsc.jpg',
-        alt: 'Search Console di ristrutturazionisaronno.it dalla messa online a novembre 2026',
-        didascalia:
-          'Search Console, dalla messa online di febbraio a novembre 2026, senza pubblicità.',
-        numeri: [
-          {
-            valore: '16.900',
-            etichetta: 'apparizioni su Google dalla messa online',
-          },
-          { valore: '305', etichetta: 'clic senza pubblicità' },
-        ],
-      },
-    ],
-    fonte:
-      'CRM delle richieste tenuto dall’impresa, Google Annunci di Servizi Locali e Google Search Console',
-    aggiornato: '2026-12-04',
   },
   {
     slug: 'fattoria-bonaparte',

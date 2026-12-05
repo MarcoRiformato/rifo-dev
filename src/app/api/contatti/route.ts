@@ -23,6 +23,7 @@ export async function POST(request: NextRequest) {
   const attivita = clean(body.attivita, 60)
   const telefono = clean(body.telefono, 40)
   const messaggio = clean(body.messaggio, 2000)
+  const spesa = clean(body.spesa, 60)
   const source = clean(body.source, 60)
   const page = clean(body.page, 500)
 
@@ -56,6 +57,7 @@ export async function POST(request: NextRequest) {
     ['Nome', nome],
     ['Attività', attivita],
     ['Telefono', telefono],
+    ['Spesa mensile per trovare clienti', spesa || '-'],
     ['Messaggio', messaggio || '-'],
     ['Modulo', source || '-'],
     ['Pagina', page || '-'],
@@ -67,7 +69,7 @@ export async function POST(request: NextRequest) {
       .sendMail({
         from: `rifo-dev.it <${user}>`,
         to,
-        subject: `Nuova richiesta: ${nome} (${attivita})`,
+        subject: `Nuova richiesta: ${nome} (${attivita}${spesa ? `, ${spesa}` : ''})`,
         text: rows.map(([k, v]) => `${k}: ${v}`).join('\n'),
         html: `<table>${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`,
       })
