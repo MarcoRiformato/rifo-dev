@@ -2,20 +2,29 @@ import { type Metadata } from 'next'
 import {
   LuCamera,
   LuClock,
-  LuFileText,
+  LuChartLine,
   LuInbox,
-  LuMailCheck,
+  LuMapPin,
   LuMegaphone,
   LuMonitorSmartphone,
   LuPhoneCall,
   LuRepeat,
   LuSearch,
   LuShieldCheck,
+  LuSparkles,
 } from 'react-icons/lu'
 
 import { ContactForm } from '@/components/ContactForm'
 import { Container } from '@/components/Container'
-import { Faq, h2, lead, num, panel, sezione } from '@/components/Sections'
+import {
+  Faq,
+  h2,
+  lead,
+  num,
+  Pacchetti,
+  panel,
+  sezione,
+} from '@/components/Sections'
 import { SITE_URL } from '@/lib/site'
 
 // Landing for the cold-email campaign to renovation companies in Lombardy and Piedmont.
@@ -45,34 +54,34 @@ const compreso: [
   string,
 ][] = [
   [
-    LuMegaphone,
-    'Campagna Google sui lavori grossi',
-    'Annunci che escono quando qualcuno nella tua zona cerca bagni, tetti o ristrutturazioni complete. Con il remarketing, che ricorda la tua impresa a chi ha già visto la pagina.',
-  ],
-  [
     LuMonitorSmartphone,
-    'Una pagina con preventivatore e filtro',
-    'Il cliente ottiene una prima cifra e risponde a quattro domande: così ti arrivano richieste serie, non curiosi.',
+    'Sviluppo',
+    'Una pagina su misura per i tuoi lavori, con preventivatore e filtro a quattro domande: il cliente ottiene una prima cifra e a te arrivano richieste serie, non curiosi.',
   ],
   [
-    LuMailCheck,
-    'Ogni richiesta subito, con una risposta automatica',
-    'Ti arriva con lavoro, zona e telefono. Chi chiede riceve subito un’email a nome della tua impresa.',
-  ],
-  [
-    LuInbox,
-    'Un elenco delle richieste con la loro fase',
-    'Da richiamare, preventivo inviato, chiuso, perso. Niente contatti persi tra email e foglietti.',
-  ],
-  [
-    LuFileText,
-    'Un resoconto di una pagina ogni mese',
-    'Quante richieste sono arrivate, quanto è costata ognuna e quante sono diventate lavori.',
+    LuMegaphone,
+    'Campagne Google Ads',
+    'Annunci quando qualcuno nella tua zona cerca bagni, tetti o ristrutturazioni complete. Con il remarketing, che ricorda la tua impresa a chi ha già visto la pagina.',
   ],
   [
     LuSearch,
-    'Trovato su Google e su ChatGPT, e il sito',
-    'Faccio in modo che chi chiede «chi mi rifà il bagno a…» trovi il tuo nome, e il sito che serve al flusso di richieste lo costruisco io.',
+    'SEO',
+    'Ti trovano su Google anche senza pagare il clic: scheda dell’impresa e pagine scritte sui lavori che fai, nei paesi dove li fai.',
+  ],
+  [
+    LuSparkles,
+    'GEO',
+    'Quando qualcuno chiede a ChatGPT, Gemini o alle risposte AI di Google «chi mi rifà il bagno a…», faccio in modo che esca il tuo nome.',
+  ],
+  [
+    LuChartLine,
+    'CRO',
+    'Misuro dove si perde chi visita la pagina e la miglioro ogni mese, così con la stessa pubblicità arrivano più richieste.',
+  ],
+  [
+    LuInbox,
+    'Richieste e resoconto',
+    'Ogni richiesta ti arriva subito con lavoro, zona e telefono, e chi chiede riceve un’email a nome tuo. Un elenco con la fase di ciascuna e una pagina di numeri al mese.',
   ],
 ]
 
@@ -109,7 +118,7 @@ const passi: [React.ComponentType<{ className?: string }>, string, string][] = [
 const faq = [
   {
     q: 'Quanto costa, pubblicità compresa?',
-    a: 'Il mio lavoro costa 400 € al mese; l’avvio è compreso se paghi tre mesi anticipati. La pubblicità la paghi direttamente a Google, e la cifra la concordiamo dopo la stima della tua zona, così decidi coi numeri davanti.',
+    a: 'Il mio lavoro costa 400 € al mese più un avvio di 900 €: compreso se paghi tre mesi anticipati (1.800 €), regalato con sei (2.400 €). La pubblicità la paghi direttamente a Google, e la cifra la concordiamo dopo la stima della tua zona, così decidi coi numeri davanti.',
   },
   {
     q: 'Come funziona la garanzia?',
@@ -272,32 +281,28 @@ export default function PerRistrutturazioni() {
             </p>
           </div>
           <div className={`p-6 ${panel}`}>
-            <p className="text-sm text-zinc-400">Il mio lavoro</p>
-            <p className={`${num} mt-1 text-5xl`}>400 €</p>
-            <p className="text-sm text-zinc-400">
-              al mese, pubblicità esclusa. Avvio compreso con tre mesi
-              anticipati.
+            <LuMapPin className="h-7 w-7 text-lime-300" />
+            <h2 className="mt-4 text-2xl font-semibold text-white">
+              Una sola impresa per zona
+            </h2>
+            <p className="mt-3 text-base text-zinc-300">
+              E per tipo di lavoro: la zona va alla prima che firma.
             </p>
-            <ul className="mt-5 space-y-3 border-t border-white/10 pt-5 text-sm text-zinc-300">
-              <li>
-                <strong className="text-white">
-                  Una sola impresa per zona
-                </strong>{' '}
-                e per tipo di lavoro: la zona va alla prima che firma.
-              </li>
-              <li>
-                <strong className="text-white">
-                  3 posti nel primo trimestre 2027.
-                </strong>
-              </li>
-              <li>
-                400 € fino alle prime 3 imprese o al 31 marzo 2027, poi{' '}
-                <strong className="text-white">500 €</strong> per i nuovi. Chi
-                entra prima tiene 400 € per 12 mesi.
-              </li>
-            </ul>
+            <p className="mt-3 text-sm text-zinc-400">
+              3 posti nel primo trimestre 2027.
+            </p>
           </div>
         </div>
+      </Container>
+
+      {/* Prices: the three packages */}
+      <Container id="prezzi" className={sezione}>
+        <h2 className={`${h2} max-w-3xl`}>Quanto costa</h2>
+        <p className={`${lead} max-w-2xl`}>
+          400 € al mese per il mio lavoro, più l’avvio. Più mesi paghi in
+          anticipo, meno ti costa l’avvio.
+        </p>
+        <Pacchetti className="mt-8" />
       </Container>
 
       {/* Qualifier: who this is for */}
