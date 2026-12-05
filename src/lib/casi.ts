@@ -161,8 +161,9 @@ export const casi: Caso[] = [
           'Google Ads, 25 settembre – 2 dicembre 2026: clic, apparizioni e conversioni.',
         numeri: [
           {
-            valore: '×2',
-            etichetta: 'richieste dal sito: da 17 a ottobre a 37 a novembre',
+            valore: '+475%',
+            etichetta:
+              'richieste vere dalla pubblicità: da 4 a ottobre, primo mese, a 23 a novembre',
           },
           {
             valore: '84%',

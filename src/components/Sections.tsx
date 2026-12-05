@@ -333,7 +333,7 @@ export function Servizi() {
     <Container className={sezione} id="servizi">
       <h2 className={`${h2} max-w-3xl`}>Cosa faccio per te</h2>
       <p className={`${lead} max-w-2xl`}>
-        Campagne, visibilità su Google e ChatGPT e il sito: tutto compreso nel
+        Sviluppo, campagne Google Ads, SEO, GEO e CRO: tutto compreso nel
         canone, con un solo scopo:{' '}
         <strong className="text-white">
           più richieste di preventivo, a un costo che conosci
@@ -344,7 +344,7 @@ export function Servizi() {
         <Modulo
           className="lg:col-span-2"
           icona={LuMousePointerClick}
-          titolo="Richieste da Google"
+          titolo="Campagne Google Ads"
           testo="Campagne Google che si accendono solo quando qualcuno nella tua zona cerca i lavori che fai. Niente curiosi da tutta Italia, niente cercatori di lavoro: conto solo chi lascia nome e numero."
         >
           <div className="rounded-xl border border-white/10 bg-zinc-900 p-4">
@@ -375,8 +375,8 @@ export function Servizi() {
         </Modulo>
         <Modulo
           icona={LuBot}
-          titolo="Trovato su Google e su ChatGPT"
-          testo="Sempre più persone chiedono a ChatGPT o a Google «chi mi rifà il bagno a…». Faccio in modo che esca il tuo nome, con servizi e zone giuste."
+          titolo="SEO e GEO"
+          testo="SEO: ti trovano su Google anche senza pagare il clic, con scheda e pagine sui lavori che fai. GEO: quando qualcuno chiede a ChatGPT o a Google «chi mi rifà il bagno a…», faccio in modo che esca il tuo nome."
         >
           <div className="space-y-2 text-sm">
             <div className="flex justify-end">
@@ -398,7 +398,7 @@ export function Servizi() {
         </Modulo>
         <Modulo
           icona={LuSmartphone}
-          titolo="Un sito che fa chiamare"
+          titolo="Sviluppo e CRO"
           testo={
             <>
               Pagine chiare e veloci da telefono, con foto dei tuoi lavori e un
@@ -439,8 +439,8 @@ export function Servizi() {
         <div className="flex flex-col gap-4 lg:col-span-2">
           <Modulo
             icona={LuWorkflow}
-            titolo="Meno lavoro a mano"
-            testo="Le richieste ti arrivano con tutto quello che serve (lavoro, zona, telefono) e finiscono in un elenco ordinato, con la loro fase. Niente contatti persi tra email e foglietti."
+            titolo="Richieste e resoconto"
+            testo="Le richieste ti arrivano con tutto quello che serve (lavoro, zona, telefono) e finiscono in un elenco ordinato, con la loro fase. Ogni mese, una pagina di numeri: quante sono arrivate e quante sono diventate lavori."
           >
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {[
